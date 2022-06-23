@@ -1,1 +1,50 @@
+# Adding a Provider
+
+1. Inside the [Terraform mappings file template folder](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml) add the provider with the following format:
+
+```yaml
+<provider_name>:
+  provider:
+    source: <terraform_provider_source>
+    version: <terraform_provider_version>
+    default_arguments:
+      - <1_required_credentials_to_authenticate>
+      - <2_required_credentials_to_authenticate>
+      - ...
+```
+
+>**Note:** The `default_argument` list **MUST** have the same names as the envionment variables required to be set to authenticate with that provider as they get set as environment variables so that Ansible can access them at runtime
+
+2. Find the provider documentation on the Terraform website and create the provider block needed for the specific provider.
+
+And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI.
+
+However, creating a provider is useless without resources, so let's walk through creating a new resource.
+
+
+# Adding a Resource
+
 Lorem
+
+# Adding a Container
+
+Lorem
+
+## Deploying Containers
+
+Each server deployed has the option to deploy an arbitrary number of containers to it. The containers that are available to be deployed are defined in the [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings.yml). This file is a valid `docker-compose.yml` file (please review Docker's documentation to learn more about Docker Compose), but with a few exceptions:
+
+* The presence of with the following properties: `required_args`, `pre_run_commands`, and `post_run_commands`
+* The use of "[[ <name> ]]" inside of the file
+
+### Required Arguments - `required_args`
+
+These are arguments that must exist from **either** the configuration file, command line arguments, **or** environment variables. If they do not, Terry will ask you to input the value into standard input.
+
+### Pre & Post Run Commands - `pre_run_commands` & `post_run_commands`
+
+These are valid Ansible tasks that will run just before and just after spinning up the container. Some containers may require reading files from specific locations at runtime, so having these properties in the container mappings file allows the flexibility to run arbitrary Ansible tasks before and after starting a container.
+
+### Jinja Templating - `[[ <name> ]]`
+
+Becuase some of the containers require dynamic runtime arguments when started, there had to be a way to allow for Jinja templating inside of the docker compose. However, if we use Jinja tamplates for variables that don't exist when the template is loaded, Ansible will throw an error. To alleviate that, every valid Jija template has been replaced with quare brackets and then will be replaced with valid Jinja templates and loaded once they are required.
