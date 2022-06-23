@@ -8,6 +8,9 @@ Teamserver
 
 # Redirector
 
+
+Since the redirectors are very commonly used tools that have been adapted to fit our needs, there is additional information that is needed when configuring and setting up a DNS redirector.
+
 ## HTTPS Redirector
 
 ## DNS Redirector

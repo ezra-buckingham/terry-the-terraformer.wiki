@@ -1,3 +1,5 @@
+Terry was intended to be built off of by modifying/adding. Before building onto Terry, please read the [Home](./Home.md) page to understand the design paradigms used to build infrastructure.
+
 # Adding a Provider
 
 1. Inside the [Terraform mappings file template folder](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml) add the provider with the following format:
@@ -24,7 +26,13 @@ However, creating a provider is useless without resources, so let's walk through
 
 # Adding a Resource
 
-Lorem
+Following the design paradigms above from [Home](./Home.md), to add a resource **after adding the provider block** follow these steps:
+
+1. If a folder for the provider doesn't exist, create a folder for the provider using the same name as the `<provider>` as named in the terraform mappings file (lowercase and no spaces)
+2. Inside that folder, create the resource type you want to add using the naming scheme `<resource_type>.tf.j2` where the resource type is abstracted away from the provider naming scheme (for example an AWS EC2 instance is just a server).
+3. Using the variables that will be passed from the click context, add the jinja variables where needed.
+
+And that is all, now you can use your new provider / resource with Terry!
 
 # Adding a Container
 
