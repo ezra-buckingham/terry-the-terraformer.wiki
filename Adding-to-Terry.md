@@ -15,7 +15,7 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
       - ...
 ```
 
->**Note:** The `default_argument` list **MUST** have the same names as the envionment variables required to be set to authenticate with that provider as they get set as environment variables so that Ansible can access them at runtime
+>**Note:** The `default_argument` list **MUST** have the same names as the envionment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY and that is defined in the AWS Terraform docs)
 
 2. Find the provider documentation on the Terraform website and create the provider block needed for the specific provider.
 
