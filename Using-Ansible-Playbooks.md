@@ -1,5 +1,3 @@
-# Using the Asnible Playbooks
-
 # Ansible Inventory Format
 
 Terry can build all types of servers. At runtime, Terry will dynamically generate an Ansible inventory file which will then be used to populate the playbook varaibles. The stucture of the inventory is as follows:
