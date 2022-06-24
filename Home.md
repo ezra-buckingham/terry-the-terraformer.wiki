@@ -17,10 +17,22 @@ pip install -r requirements.txt
 ```
 
 2. Copy the `config_example.yml` file to `config.yml` (as Terry will default to looking for the config at that location, but you can put it elsewhere and ust the `-c / --config` flag to point Terry to a different location)
-3. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
-4. Install Ansible (for the system you are on) or download the Ansible binary (if you download only the binary, make sure you add the path to the `config.yml` file)
-5. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
 
+```bash
+cp config_example.yml config.yml
+```
+
+3. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-TerryAdding-a-Container) documentation (if you plan to build your resources with containers using the `-cT` flag)
+
+```bash
+cp configurations/container_mappings_example.yml configurations/container_mappings.yml
+```
+
+4. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
+5. Install Ansible (for the system you are on) or download the Ansible binary (if you download only the binary, make sure you add the path to the `config.yml` file)
+6. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
+
+Once all of this is done, you are ready to get started! Check out the [Usage Page](./Usage.md) to learn how to Terry can help you!
 
 # Development Paradigms
 

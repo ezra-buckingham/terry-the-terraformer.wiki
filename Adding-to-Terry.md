@@ -15,20 +15,18 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
       - ...
 ```
 
->**Note:** The `default_argument` list **MUST** have the same names as the envionment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY and that is defined in the AWS Terraform docs)
-
 2. Find the provider documentation on the Terraform website and create the provider block needed for the specific provider.
 
-And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI.
+>**Note:** The `default_argument` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY as that is defined as the required envionrment variable in the AWS Terraform docs)
 
-However, creating a provider is useless without resources, so let's walk through creating a new resource.
+And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, creating a provider is useless without resources, so let's walk through creating a new resource.
 
 
 # Adding a Resource
 
 Following the design paradigms above from [Home](./Home.md), to add a resource **after adding the provider block** follow these steps:
 
-1. If a folder for the provider doesn't exist, create a folder for the provider using the same name as the `<provider>` as named in the terraform mappings file (lowercase and no spaces)
+1. If a folder for the provider doesn't exist, create a folder for the provider using the same name as the `<provider_name>` as named in the terraform mappings file (lowercase, no spaces, no special characters)
 2. Inside that folder, create the resource type you want to add using the naming scheme `<resource_type>.tf.j2` where the resource type is abstracted away from the provider naming scheme (for example an AWS EC2 instance is just a server).
 3. Using the variables that will be passed from the click context, add the jinja variables where needed.
 
@@ -36,7 +34,7 @@ And that is all, now you can use your new provider / resource with Terry!
 
 # Adding a Container
 
-Lorem
+Adding a container that can be deployed through Terry is made to be easy. The [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings.yml) is a custom Docker Compose file that will be deployed by Terry at runtime. The customizations to the Docker compose are defined and explained below.
 
 ## Deploying Containers
 
@@ -45,14 +43,20 @@ Each server deployed has the option to deploy an arbitrary number of containers 
 * The presence of with the following properties: `required_args`, `pre_run_commands`, and `post_run_commands`
 * The use of "[[ <name> ]]" inside of the file
 
-### Required Arguments - `required_args`
+### Required Arguments
+
+Property: `required_args`
 
 These are arguments that must exist from **either** the configuration file, command line arguments, **or** environment variables. If they do not, Terry will ask you to input the value into standard input.
 
-### Pre & Post Run Commands - `pre_run_commands` & `post_run_commands`
+### Pre & Post Run Commands 
+
+Property: `pre_run_commands` & `post_run_commands`
 
 These are valid Ansible tasks that will run just before and just after spinning up the container. Some containers may require reading files from specific locations at runtime, so having these properties in the container mappings file allows the flexibility to run arbitrary Ansible tasks before and after starting a container.
 
-### Jinja Templating - `[[ <name> ]]`
+### Jinja Templating 
 
-Becuase some of the containers require dynamic runtime arguments when started, there had to be a way to allow for Jinja templating inside of the docker compose. However, if we use Jinja tamplates for variables that don't exist when the template is loaded, Ansible will throw an error. To alleviate that, every valid Jija template has been replaced with quare brackets and then will be replaced with valid Jinja templates and loaded once they are required.
+Property: `[[ <name> ]]`
+
+Becuase some of the containers require dynamic runtime arguments when started, there had to be a way to allow for Jinja templating inside of the docker compose file. However, if we use Jinja tamplates for variables that don't exist when the template is loaded, Ansible will throw an error. To alleviate that, every valid Jija template has been replaced with square brackets and then will be replaced with valid Jinja templates and loaded once they are required.
