@@ -18,4 +18,4 @@ If you confirm, Terry will create the root certificate and host certificates ins
 
 Once all certificates and keys are built, Terry will [install Nebula](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/playbooks/install/install-nebula.yml) on each server, deploy the [default configuration](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/templates/nebula/nebula-configuration.yaml.j2), and create a `nebula` service on the host that is started automatically.
 
-
+That Nebula network will be allowed to freely communicate, without any UFW or Nebula firewall restrictions.

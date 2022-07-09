@@ -22,15 +22,25 @@ pip install -r requirements.txt
 cp config_example.yml config.yml
 ```
 
-3. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-TerryAdding-a-Container) documentation (if you plan to build your resources with containers using the `-cT` flag)
+3. Change the `config.yml` to your liking. At the very least, you will want to change the `default_users` map (of which the parent name is arbitrary). An example of what that should look like is below.
+
+```yaml
+  default_users:
+    this-part-doesnt-matter:
+      user: terry # Username to be configured on the host
+      public_ip: 8.8.8.8 # Public IP of the user (as this will be the only IP allowed in port 22, SSH)
+      public_key: # SSH Key of the user
+```
+
+4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-TerryAdding-a-Container) documentation (if you plan to build your resources with containers using the `-cT` flag)
 
 ```bash
 cp configurations/container_mappings_example.yml configurations/container_mappings.yml
 ```
 
-4. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
-5. Install Ansible (for the system you are on) or download the Ansible binary (if you download only the binary, make sure you add the path to the `config.yml` file)
-6. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
+5. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
+6. Install Ansible (for the system you are on) or download the Ansible binary (if you download only the binary, make sure you add the path to the `config.yml` file)
+7. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
 
 Once all of this is done, you are ready to get started! Check out the [Usage Page](./Usage.md) to learn how to Terry can help you!
 
@@ -44,8 +54,6 @@ When developing Terry, I took the liberty of defining the following design parad
 * Terry can and should be able to read sensitive values from **either** command line arguments, environment variables, the configuration file, or from standard input (In that order of precendence). The choice of which to use should be up to the operator.
 * Since all cloud providers have similar offerings, resources should be abstracted from the provider.
   * For example, AWS has EC2 for creating virtual machines in the cloud, but at the core, it is just a server. Terry will expect that you call it a server and not a ec2 when creating the resource file for that provider.
-* Each resource class that is instantiated should validate itself.
-  * For Example, a Terraform object should validate that it has a Terraform template to render
 
 # Deployed Resource Design Paradigms
 
