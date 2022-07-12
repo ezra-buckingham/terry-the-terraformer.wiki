@@ -73,7 +73,9 @@ Commands:
 
 There are base commands and sub-commands. Think of the base commands as the "action" and then the subcommands as the tangible infrastructure.
 
-## Create - `create`
+## Create
+
+The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder struture](https://github.com/ezra-buckingham/terry-the-terraformer/wiki#folder-structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
 
 ```
 Usage: terry.py create [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...
@@ -89,7 +91,9 @@ Commands:
   server  Create a server resource
 ```
 
-## Add - `add`
+## Add
+
+The `add` command is used to add to an existing deployment. By default, Terry will load in the ` <operation_name>/.terry/build_manifest.yml` file from the operation directory and fully regenerate the Terraform plan from that as well as the added resources and then re-run Ansible against all hosts (this may change in the future and only run against added hosts).
 
 ```
 Usage: terry.py add [OPTIONS] COMMAND [ARGS]...
@@ -105,7 +109,9 @@ Commands:
   server  Create a server resource
 ```
 
-## Destroy - `destroy`
+## Destroy
+
+The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destory all files / folders associated with the operation and can do so using the `-r / --recursive` flag.
 
 ```
 Usage: terry.py destroy [OPTIONS]
@@ -119,21 +125,9 @@ Options:
                                   Show this message and exit.
 ```
 
-### Examples
+## Reconfigure
 
-Let's say you wanted to destory an operation you previously built with the name of `supersecretoperaion`, but you want to keep all the files that were associated with that operation:
-
-```bash
-./terry.py -o supersecretoperaion destroy
-```
-
-Now, if you want to destory AND delete all the files assocaited with that operation, you can use the `-r / --recursive` option:
-
-```bash
-./terry.py -o supersecretoperaion destroy -r
-```
-
-## Reconfigure - `reconfigure`
+The `reconfigure` command will load in the `<operation_name>/.terry/build_manifest.yml` file from the operation directory and pull down all `remote_configurations` as defined in the `config.yml` and re-run all Ansible playbooks with the updated `remote_configurations`.
 
 ```
 Usage: terry.py reconfigure [OPTIONS]
@@ -146,7 +140,11 @@ Options:
                                   Show this message and exit.
 ```
 
-## Refresh - `refresh`
+The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public ssh key, and public ip address), Terry will reload those, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for everyone. I realize that is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the ssh key manually and run all playbooks manually.
+
+## Refresh
+
+The `refresh` command will refresh the Terraform state and map the updated information back to the `<operation_name>/.terry/build_manifest.yml` file.
 
 ```
 Usage: terry.py refresh [OPTIONS]
@@ -162,6 +160,8 @@ Options:
 # Subcommands (Resource Commands)
 
 ## Server - `server`
+
+The `server` subcommand allows an operator to build a server resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
 
 ```
 Usage: terry.py [create|add] server [OPTIONS]
@@ -197,40 +197,9 @@ Options:
                                   Show this message and exit
 ```
 
-### Examples
-
-Below are some example commands you can run to deploy infrastructure:
-
-#### Build a Categorization Server
-
-To build a categorization server hosted on AWS with the domain registar being AWS, the command would be:
-
-```bash
-./terry.py -o categorization_server -c config.yml -N server -p aws -t categorize -r2 techelevator.com -d focusfireandsecuity.net:aws
-```
-
-Note the presence of the `-N` telling the build not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
-
-#### Build a Teamserver (no Redirectors)
-
-To build a standalone teamserver hosted on DigitalOcean with CobaltStrike, but no redirectors, the command would be:
-
-```bash
-./terry.py -o standalone_teamserver -c config.yml -N server -p digitalocean -t teamserver -cT cobaltstrike
-```
-
-Note the presence of the `-N` telling the build not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
-
-#### Build a Teamserver (with HTTPS and DNS Redirectors)
-
-Let's say you wanted to build a CobaltStrike teamserver in AWS with both an HTTPS redirector that points to a server in digitalocean with the domain registar being AWS and a DNS redirector that points to a server in digitalocean with the domain registar being AWS, the command would be:
-
-```bash
-./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike -rT digitalocean:https:example.com:aws -rT digitalocean:dns:example.com:aws
-```
-
-
 ## Domain - `domain`
+
+The `domain` subcommand allows an operator to build a domain / DNS resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
 
 ```
 Usage: terry.py [create|add] domain [OPTIONS]
@@ -255,3 +224,85 @@ Options:
   -h, --stupid-terry, --freaking-help-plz, --how-use, --help
                                   Show this message and exit.
 ```
+
+# Usage Examples
+
+In order to familiarize yourself with some of the syntax, I have included some example commands as well as explanations of what Terry will build.
+
+## Create Examples
+
+Below are some example of using the `create` command.
+
+### Create Example 1
+
+To build a categorization server hosted on AWS with the domain registar being AWS, the command would be:
+
+```bash
+./terry.py -o categorization_server -N server -p aws -t categorize -r2 techelevator.com -d focusfireandsecuity.net:aws
+```
+
+Note the presence of the `-N` telling the build not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
+
+### Create Example 2
+
+To build a standalone teamserver hosted on DigitalOcean with CobaltStrike, but no redirectors, the command would be:
+
+```bash
+./terry.py -o standalone_teamserver -N create server -p digitalocean -t teamserver -cT cobaltstrike
+```
+
+Note the presence of the `-N` telling the build not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
+
+### Create Example 3
+
+Let's say you wanted to build a CobaltStrike teamserver in AWS with both an HTTPS redirector that points to a server in digitalocean with the domain registar being AWS and a DNS redirector that points to a server in digitalocean with the domain registar being AWS, the command would be:
+
+```bash
+./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
+```
+
+### Create Example 4
+
+Let's say you wanted to build the exact same as above, but have a second domain pointed to the HTTPS redirector. To do this, you first need to give a name to the HTTPs redirector using `-sN / --server_name` and create an additional `domain` object.
+
+```bash
+./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -sN httpsredir -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws domain -sN httpsredir -p namecheap -d second.domain.com -t A
+```
+
+## Add Examples
+
+Below are some example of using the `add` command.
+
+### Add Example 1
+
+TODO
+
+### Add Example 2
+
+TODO
+
+### Add Example 3
+
+TODO
+
+## Destroy Examples
+
+Below are some example of using the `destroy` command.
+
+### Destroy Example 1
+
+Let's say you wanted to destory an operation you previously built with the name of `supersecretoperation`, but you want to keep all the files that were associated with that operation. The command would look like the following:
+
+```bash
+./terry.py -o supersecretoperation destroy
+```
+
+### Destroy Example 2
+
+Let's say you wanted to destory an operation you previously built with the name of `supersecretoperation` and delete all the files that were associated with that operation. The command would look like the following:
+
+```bash
+./terry.py -o supersecretoperation destroy -r
+```
+
+The `-r / --recursive` option will recursively delete all files / folders associated with the `supersecretoperation`.

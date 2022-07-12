@@ -32,7 +32,7 @@ cp config_example.yml config.yml
       public_key: # SSH Key of the user
 ```
 
-4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-TerryAdding-a-Container) documentation (if you plan to build your resources with containers using the `-cT` flag)
+4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-Terry.md) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly reccomend you do)
 
 ```bash
 cp configurations/container_mappings_example.yml configurations/container_mappings.yml
@@ -41,6 +41,7 @@ cp configurations/container_mappings_example.yml configurations/container_mappin
 5. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
 6. Install Ansible (for the system you are on) or download the Ansible binary (if you download only the binary, make sure you add the path to the `config.yml` file)
 7. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
+7. Install Git (for the system you are on) or download the Git binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use `remote_configurations` for your builds, ignore this step.
 
 Once all of this is done, you are ready to get started! Check out the [Usage Page](./Usage.md) to learn how to Terry can help you!
 
@@ -48,7 +49,7 @@ Once all of this is done, you are ready to get started! Check out the [Usage Pag
 
 When developing Terry, I took the liberty of defining the following design paradigms:
 
-* All sensitive credential values will be set as environment variables for downstream dependencies to access, like Terraform and Ansible (even if erroneously defined in the configuration file, cuz the user hates security)
+* All sensitive credential values will be set as environment variables for downstream dependencies to access, like Terraform and Ansible (even if erroneously defined in the configuration file by a user that **hates** security)
 * Variables/naming of files **must be consistently named** across the entire project.
 * Terraform **should not** do any host configuration. The sole purpose of Terraform is to build a specific resource using a provider (of which can be an ssh key, domain record, serverless function, server, etc).
 * Terry can and should be able to read sensitive values from **either** command line arguments, environment variables, the configuration file, or from standard input (In that order of precendence). The choice of which to use should be up to the operator.
