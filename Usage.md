@@ -1,6 +1,6 @@
 # Usage
 
-Using Terry is relatively easy. First thing's first, check out the [Getting Started](https://github.com/ezra-buckingham/terry-the-terraformer/wiki#getting-started--warnings). Once that is all complete, you can start leveraging the power of Terry! 
+Using Terry is relatively easy. First thing's first, check out the [Getting Started](./Home#getting-started--warnings). Once that is all complete, you can start leveraging the power of Terry! 
 
 ```text
 Usage: terry.py [OPTIONS] COMMAND [ARGS]...
@@ -75,7 +75,7 @@ There are base commands and sub-commands. Think of the base commands as the "act
 
 ## Create
 
-The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder struture](https://github.com/ezra-buckingham/terry-the-terraformer/wiki#folder-structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
+The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder struture](./Folder-Structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
 
 ```
 Usage: terry.py create [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...

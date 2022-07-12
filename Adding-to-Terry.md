@@ -1,4 +1,4 @@
-Terry was intended to be built off of by modifying/adding. Before building onto Terry, please read the [Home](./Home.md) page to understand the design paradigms used to build infrastructure.
+Terry was intended to be built off of by modifying/adding. Before building onto Terry, please read the [Home](./Home) page to understand the design paradigms used to build infrastructure.
 
 # Adding a Provider
 
@@ -24,7 +24,7 @@ And that is all you need to add a new provider! Since Terry will read from this 
 
 # Adding a Resource
 
-Following the design paradigms above from [Home](./Home.md), to add a resource **after adding the provider block** follow these steps:
+Following the design paradigms above from [Home](./Home), to add a resource **after adding the provider block** follow these steps:
 
 1. If a folder for the provider doesn't exist, create a folder for the provider using the same name as the `<provider_name>` as named in the terraform mappings file (lowercase, no spaces, no special characters)
 2. Inside that folder, create the resource type you want to add using the naming scheme `<resource_type>.tf.j2` where the resource type is abstracted away from the provider naming scheme (for example an AWS EC2 instance is just a server).
