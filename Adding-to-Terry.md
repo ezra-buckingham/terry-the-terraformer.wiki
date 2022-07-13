@@ -22,7 +22,6 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
 
 And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, creating a provider is useless without resources, so let's walk through creating a new resource.
 
-
 # Adding a Resource
 
 Following the design paradigms above from [Home](./Home), to add a resource **after adding the provider block** follow these steps:
