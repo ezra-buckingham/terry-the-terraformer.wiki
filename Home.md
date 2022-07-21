@@ -65,5 +65,5 @@ When deploying repeatable infrastructure, I took the liberty of defining the fol
 * Ansible playbooks assume you are running a recent version of Debian
 * All Software installed directly on the host system is installed at `/opt/<software_name>`
 * Installed software that normally needs to be started manually via the command line is installed as a Service
-  * For example, a DNS redirector uses `socat` for redirection. To make life easier, Terry will create a `dns-redirector` service so that `socat` can run in the background
-* All Containers are deployed to `/opt/<container>/<container_name>`
+  * For example, a DNS redirector uses `socat` for redirection. To make life easier, Terry will create a `dns-redirector.service` service so that `socat` can run in the background
+* All Containers are deployed to `/opt/container/<container_name>`
