@@ -18,7 +18,7 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
 
 2. Find the provider documentation on the Terraform website and create the provider block needed for the specific provider.
 
->**Note:** The `required_args` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY as that is defined as the required envionrment variable in the AWS Terraform docs)
+>**Note:** The `required_args` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY as that is defined as the required environment variable in the AWS Terraform docs)
 
 And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, creating a provider is useless without resources, so let's walk through creating a new resource.
 
@@ -59,4 +59,4 @@ These are valid Ansible tasks that will run just before and just after spinning 
 
 Property: `[[ <name> ]]`
 
-Becuase some of the containers require dynamic runtime arguments when started, there had to be a way to allow for Jinja templating inside of the docker compose file. However, if we use Jinja tamplates for variables that don't exist when the template is loaded, Ansible will throw an error. To alleviate that, every valid Jija template has been replaced with square brackets and then will be replaced with valid Jinja templates and loaded once they are required.
+Because some of the containers require dynamic runtime arguments when started, there had to be a way to allow for Jinja templating inside of the docker compose file. However, if we use Jinja templates for variables that don't exist when the template is loaded, Ansible will throw an error. To alleviate that, every valid Jinja template has been replaced with square brackets and then will be replaced with valid Jinja templates and loaded once they are required.
