@@ -23,7 +23,7 @@ The default configuration of the HTTPS redirector is to use Apache2 as a reverse
 
 ## DNS Redirector
 
-Inside of the `setup-redirector.yml` file are variables that are used to tell the script what kind of redirectors to install. Once installed, the redirector will be installed as a service named `dns-redirector.service` and will be started automatically. In order to change the IP and port to redirect, change the `/opt/socat/dns-redirector.conf` file and then restart the `dns-redirector.service` service.
+Inside of the `setup-redirector.yml` file are variables that are used to tell the script what kind of redirectors to install. Once installed, the redirector will be installed as a service named `dns-redirector.service` and will be started automatically. In order to change the IP and port to redirect, change the `/opt/socat/config.conf` file and then restart the `dns-redirector.service` service.
 
 ```bash
 systemctl restart dns-redirector.service
