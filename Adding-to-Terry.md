@@ -13,12 +13,12 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
       - <1_required_credentials_to_authenticate>
       - <2_required_credentials_to_authenticate>
       - ...
-    is_registrar: True|False
+    is_registrar: true|false
 ```
 
 2. Find the provider documentation on the Terraform website and create the provider block needed for the specific provider.
 
->**Note:** The `required_args` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be AWS_SECRET_ACCESS_KEY as that is defined as the required environment variable in the AWS Terraform docs)
+>**Note:** The `required_args` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be "AWS_SECRET_ACCESS_KEY" as that is defined as the required environment variable in the AWS Terraform docs)
 
 And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, creating a provider is useless without resources, so let's walk through creating a new resource.
 

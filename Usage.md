@@ -25,6 +25,8 @@ Options:
   -l, --log_file PATH             Location to write log file to
   -N, --no_nebula                 Skip setting up Nebula as a mesh vpn overlay
                                   on deployed resources
+  -Ne, --no_elastic               Skip setting up Logstash / Filebeats for
+                                  deployed resources
   -cR, --container_registry TEXT  Container registry to use for deploying
                                   containers (The URL for the registry)
   -cRU, --container_registry_username TEXT
@@ -35,6 +37,10 @@ Options:
                                   Password used to authenticate to the
                                   container registry (required if deploying
                                   containers)
+  -eS, --elastic_server TEXT      Elasticsearch public ip address or FQDN (for
+                                  centralized logging)
+  -eK, --elastic_api_key TEXT     API Key used to authenticate to the
+                                  Elasticsearch server / cluster
   -awsAK, --aws_access_key_id TEXT
                                   AWS Access Key ID for AWS API
   -awsSAK, --aws_secret_access_key TEXT
@@ -58,7 +64,7 @@ Options:
   -csMC2, --cobaltstrike_malleable_c2 PATH
                                   Path to malleable C2 profile to use when
                                   starting CobaltStrike
-  -h, --how-use, --stupid-terry, --help, --freaking-help-plz
+  -h, --freaking-help-plz, --stupid-terry, --help, --how-use
                                   Show this message and exit.
 
 Commands:
