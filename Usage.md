@@ -1,5 +1,3 @@
-# Usage
-
 Using Terry is relatively easy. First thing's first, check out the [Getting Started](./Home#getting-started--warnings). Once that is all complete, you can start leveraging the power of Terry! 
 
 ```text
