@@ -310,3 +310,12 @@ Let's say you wanted to destory an operation you previously built with the name 
 ```
 
 The `-r / --recursive` option will recursively delete all files / folders associated with the `supersecretoperation`.
+
+# Pro-tips
+
+When you need to set a variety of credentials, you should build out one single command that you can copy and paste in order to automagically set all your environment variables. Doing this makes it so you don't need to store credentials in the config or pass them in as CLI args each time.
+
+```bash
+export HISTCONTROL=ignorespace \r\n
+ export AWS_ACCESS_KEY_ID="" && export AWS_SECRET_ACCESS_KEY="" && export AWS_DEFAULT_REGION="us-east-2" && export DIGITALOCEAN_ACCESS_TOKEN="" && export PM_USER="" && export PM_PASS="" && export GODADDY_API_KEY="" && export GODADDY_API_SECRET="" && export NAMECHEAP_USER_NAME="" && export NAMECHEAP_API_USER="" && export NAMECHEAP_API_KEY=""
+```
