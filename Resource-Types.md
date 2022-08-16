@@ -1,5 +1,5 @@
 
-Below are all the different server types you may build using the `server -t <type>` or `server --type <type>` syntax. Some of these servers ger special configuration based on the "type" (of which each is defined below) however, these also have an important distinction in the [Terraform mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml). Inside that file, there are default sizes and configurations set for each server type (as well as global defaults).
+Below are all the different server types you may build using the `server -t <type>` or `server --type <type>` syntax. Some of these servers get special configuration based on the "type" (of which each is defined below) however, these also have an important distinction in the [Terraform mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml). Inside that file, there are default sizes and configurations set for each server type (as well as global defaults).
 
 Please change those defaults to fit your needs.
 
