@@ -11,7 +11,7 @@ Before following this setup, make sure you have `pip3` installed.
 python3 -m pip install -r requirements.txt
 ```
 
-2. Copy the `config_example.yml` file to `config.yml` (as Terry will default to looking for the config at that location, but you can put it elsewhere and ust the `-c / --config` flag to point Terry to a different location)
+2. Copy the `config_example.yml` file to `config.yml` (as Terry will default to looking for the config at that location, but you can put it elsewhere and use the `-c / --config` flag to point Terry to a different location)
 
 ```bash
 cp config_example.yml config.yml
@@ -27,7 +27,7 @@ cp config_example.yml config.yml
       public_key: # SSH Key of the user
 ```
 
-4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by follwowing the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly reccomend you do)
+4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by following the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly recommend you do)
 
 ```bash
 cp configurations/container_mappings_example.yml configurations/container_mappings.yml
