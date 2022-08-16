@@ -1,8 +1,5 @@
 > **Warning**: Since the computer / server that runs Terry will dynamically generate SSH Keys / Certificates / etc, that computer or server **MUST BE SECURE**. If you are not comfortable with that, stop what you are doing, clap your hands 4 times, and sing Happy Birthday in a southern accent. No just kidding, but you have been warned.
 
-
-# Getting Started 
-
 Before following this setup, make sure you have `pip3` installed.
 
 1. Install all python dependencies by running:
