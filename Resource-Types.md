@@ -5,7 +5,7 @@ Please change those defaults to fit your needs.
 
 # Bare
 
-Bare servers are just that, they are bare with virtually nothing installed (except the base configuration). You may stil choose to point a domain to a bare server or deploy containers to a Bare server.
+Bare servers are just that, they are bare with virtually nothing installed (except the base configuration). You may still choose to point a domain to a bare server or deploy containers to a Bare server.
 
 # Teamserver
 
