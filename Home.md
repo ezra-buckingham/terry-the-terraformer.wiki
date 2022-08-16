@@ -18,7 +18,8 @@ When developing Terry, I took the liberty of defining the following design parad
 
 When deploying repeatable infrastructure, I took the liberty of defining the following deployment paradigms:
 
-* Hosts are fire-walled using UFW as a host-based firewall (so that we are abstracted away from the cloud's implementation of a firewall)
+* Hosts use UFW as a host-based firewall (so that we are abstracted away from the cloud's implementation of a firewall)
+  * Ensure you have one IP address in the `default_users` list that **will never change** or else you could lose access to a host if your IPv4 changes from your ISP
 * Ansible playbooks assume you are running a recent version of Debian
 * All Software installed directly on the host system is installed at `/opt/<software_name>`
 * Installed software that normally needs to be started manually via the command line is installed as a Service
