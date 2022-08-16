@@ -24,7 +24,7 @@ python3 -m pip install -r requirements.txt
 cp config_example.yml config.yml
 ```
 
-3. Change the `config.yml` to your liking. At the very least, you will want to change the `default_users` map (of which the parent name is arbitrary). An example of what that should look like is below.
+3. Change the `config.yml` to your liking. At the very least, you will want to change the `default_users` map (of which the parent name is arbitrary) and the `main_email`. An example of what the `default_users` map should look like is below.
 
 ```yaml
   default_users:
