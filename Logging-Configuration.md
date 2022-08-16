@@ -28,7 +28,7 @@ The runtime configuration lives at `/opt/logstash/logstash.conf` and the content
 
 This is the file that may need to be tweaked based on your needs. By default, the credentials to authenticate to the Elasticsearch instance are put into this file from the `ELASTIC_SERVER` and `ELASTIC_API_KEY` environment variables (which get set by Terry at runtime from either an existing env var, CLI argument, configuration file value, or standard input).
 
-The `ELASTIC_SERVER` should be the FQDN of the Elasticsearch instance OR the IP address of the instance (do not include the `https://` or the port).
+The `ELASTIC_SERVER` should be the FQDN of the Elasticsearch instance OR the IP address of the instance AND port (do not include the `https://`).
 
 By default, Logstash will listen on the Nebula interface for connections from the beats installed on the other nodes in the deployment.
 
