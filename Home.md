@@ -10,10 +10,12 @@ To get started, you have 2 options: Manual Setup, Automated Setup **(coming soon
 
 ## Manual Setup
 
+Before following this setup, make sure you have `pip3` installed.
+
 1. Install all python dependencies by running:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 2. Copy the `config_example.yml` file to `config.yml` (as Terry will default to looking for the config at that location, but you can put it elsewhere and ust the `-c / --config` flag to point Terry to a different location)
