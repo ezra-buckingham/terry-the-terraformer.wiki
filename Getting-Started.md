@@ -24,6 +24,8 @@ cp config_example.yml config.yml
       public_key: # SSH Key of the user
 ```
 
+>**Pro-Tip:** If you want to use a CIDR range instead of an IP, you can provide that in the `public_ip` spot instead
+
 4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by following the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly recommend you do)
 
 ```bash

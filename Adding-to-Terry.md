@@ -1,6 +1,6 @@
-Terry was intended to be built off of by modifying/adding. Before building onto Terry, please read the [Home page](./Home) to understand the design paradigms used to build infrastructure.
+Terry was intended to be built off of by modifying configurations / adding new templates. Before building onto Terry, please read the [Home page](./Home) to understand the design paradigms used to build infrastructure.
 
-# Adding a Provider
+# Adding a Provider (Base Implementation)
 
 1. Inside the [Terraform mappings file template folder](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml) add the provider with the following format:
 
@@ -20,14 +20,52 @@ Terry was intended to be built off of by modifying/adding. Before building onto 
 
 >**Note:** The `required_args` list inside the provider block **MUST** have the same names as the environment variables required by that provider (ex: an aws secret key should be "AWS_SECRET_ACCESS_KEY" as that is defined as the required environment variable in the AWS Terraform docs)
 
-And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, creating a provider is useless without resources, so let's walk through creating a new resource.
+And that is all you need to add a new provider! Since Terry will read from this file to check for implemented providers, it will now show up as an option for providers when using the CLI. However, if that provider can deploy a server resource (and you have a file at `./templates/terraform/<provider_name>/server.tf.j2`), additional configuration is required and keep reading.
+
+## Adding a Server Provider
+
+Since some providers can deploy servers and those servers are different per provider (in what they are named, in what user is allowed to SSH after it is provisioned, and in what property is mapped to the public IP address). Because of this, you need to add some additional information into the provider config so Terry knows what data to map back to Ansible. That block looks like the following:
+
+```yaml
+<provider_name>:
+  provider:
+    source: <terraform_provider_source>
+    version: <terraform_provider_version>
+    required_args:
+      - <1_required_credentials_to_authenticate>
+      - <2_required_credentials_to_authenticate>
+      - ...
+  is_registrar: true|false
+  server: # This block is ONLY NEEDED IF THE PROVIDER CAN DEPLOY SERVERS
+    resource_name: <resource_name_as_defined_in_terraform_docs> # REQUIRED! Name of the resource right after the word "resource" in the Terraform docs for a server
+    remote_user: <ssh_user_of_provider> # REQUIRED! User that can ssh AFTER server is build 
+    ip_reference: <property_mapping_to_public_ip> # REQUIRED! IP reference property exported by the Terraform resource
+    terry_defaults:
+      server_size:
+        global: '<global_size_reference_for_provider>' # REQUIRED! example, for AWS, could be 't2.micro'
+        teamserver: ... # Override global size
+        lighthouse: ... # Override global size
+        redirector: ... # Override global size
+        categorize: ... # Override global size
+        mailserver: ... # Override global size
+        bare: ... # Override global size
+      disk_size:
+        global: <global_size_of_disk> # REQUIRED! example, 32 for 32 GB of disk space 
+        teamserver: ... # Override global size
+        lighthouse: ... # Override global size
+        redirector: ... # Override global size
+        categorize: ... # Override global size
+        mailserver: ... # Override global size
+        bare: ... # Override global size
+```
 
 # Adding a Resource
 
 Following the design paradigms above from [Home](./Home), to add a resource **after adding the provider block** follow these steps:
 
-1. If a folder for the provider doesn't exist, create a folder for the provider using the same name as the `<provider_name>` as named in the Terraform mappings file (lowercase, no spaces, no special characters)
+1. If a folder for the provider doesn't exist inside of `templates/terraform/<provider_name>`, create a folder for the provider using the same name as the `<provider_name>` as named in the Terraform mappings file (lowercase, no spaces, no special characters)
 2. Inside that folder, create the resource type you want to add using the naming scheme `<resource_type>.tf.j2` where the resource type is abstracted away from the provider naming scheme (for example an AWS EC2 instance is just a server).
+
 3. Using the variables that will be passed from the click context, add the jinja variables where needed.
 
 And that is all, now you can use your new provider / resource with Terry!
