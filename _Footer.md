@@ -1,1 +1,1 @@
-Use Terry at your own risk. I do not claim responsibility for any changes to the code that break your configurations. I also do not condone any illegal actors that may leverage this tool.
+Use Terry at your own risk. I do not claim responsibility for any changes to the code that may break your configurations. I also **do not condone any illegal actions** performed after using this tool.

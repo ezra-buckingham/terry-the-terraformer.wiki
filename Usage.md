@@ -3,30 +3,28 @@ Using Terry is relatively easy. First thing's first, check out the [Getting Star
 ```text
 Usage: terry.py [OPTIONS] COMMAND [ARGS]...
 
-  Terry will help you with all of your red team infrastructure needs! He's not
+  Terry will help you with all of your Red Team infrastructure needs! He's not
   magic... he's Terry!
 
 Options:
   -c, --config PATH               Path to configuration file in .yml format
   -o, --operation TEXT            Name for project or operation  [required]
-  -a, --auto_approve              Auto approve the Terraform apply commands
-                                  (only works when building, destory will
-                                  auto-approve by default)
+  -a, --auto_approve              Auto approve the Terraform commands
   -f, --force                     Force the build to go through, even if a
-                                  deployment already exists with the opration
+                                  deployment already exists with the operation
                                   name listed
   -q, --quiet                     Don't send Slack messages to configuration-
-                                  defined webhook url upon infrastructure
+                                  defined webhook URL upon infrastructure
                                   creation
   -v, --verbose                   Verbose output from Terry (does not change
                                   what is logged in the log file)
   -l, --log_file PATH             Location to write log file to
-  -N, --no_nebula                 Skip setting up Nebula as a mesh vpn overlay
+  -N, --no_nebula                 Skip setting up Nebula as a mesh VPN overlay
                                   on deployed resources
   -Ne, --no_elastic               Skip setting up Logstash / Filebeats for
                                   deployed resources
   -cR, --container_registry TEXT  Container registry to use for deploying
-                                  containers (The URL for the registry)
+                                  containers (the URL for the registry)
   -cRU, --container_registry_username TEXT
                                   Username used to authenticate to the
                                   container registry (required if deploying
@@ -35,8 +33,8 @@ Options:
                                   Password used to authenticate to the
                                   container registry (required if deploying
                                   containers)
-  -eS, --elastic_server TEXT      Elasticsearch public ip address or FQDN (for
-                                  centralized logging)
+  -eS, --elastic_server TEXT      Elasticsearch public IP address or FQDN (for
+                                  centralized logging) and port
   -eK, --elastic_api_key TEXT     API Key used to authenticate to the
                                   Elasticsearch server / cluster
   -awsAK, --aws_access_key_id TEXT
@@ -46,7 +44,7 @@ Options:
   -awsR, --aws_default_region TEXT
                                   AWS region
   -doT, --digital_ocean_token TEXT
-                                  Token for Digital Ocean API
+                                  Token for DigitalOcean API
   -ncU, --namecheap_user_name TEXT
                                   Namecheap username for Namecheap API
   -ncA, --namecheap_api_user TEXT
@@ -60,9 +58,9 @@ Options:
                                   Password to use when connecting to
                                   teamserver
   -csMC2, --cobaltstrike_malleable_c2 PATH
-                                  Path to malleable C2 profile to use when
-                                  starting CobaltStrike
-  -h, --freaking-help-plz, --stupid-terry, --help, --how-use
+                                  Path to Malleable C2 profile to use when
+                                  starting Cobalt Strike
+  -h, --help, --how-use, --stupid-terry, --freaking-help-plz
                                   Show this message and exit.
 
 Commands:
@@ -79,7 +77,7 @@ There are base commands and sub-commands. Think of the base commands as the "act
 
 ## Create
 
-The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder struture](./Folder-Structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
+The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder structure](./Folder-Structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
 
 ```
 Usage: terry.py create [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...
@@ -115,7 +113,7 @@ Commands:
 
 ## Destroy
 
-The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destory all files / folders associated with the operation and can do so using the `-r / --recursive` flag.
+The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destroy all files / folders associated with the operation and can do so using the `-r / --recursive` flag.
 
 ```
 Usage: terry.py destroy [OPTIONS]
@@ -239,7 +237,7 @@ Below are some example of using the `create` command.
 
 ### Create Example 1
 
-To build a categorization server hosted on AWS with the domain registar being AWS, the command would be:
+To build a categorization server hosted on AWS with the domain registrar being AWS, the command would be:
 
 ```bash
 ./terry.py -o categorization_server -N server -p aws -t categorize -r2 techelevator.com -d focusfireandsecuity.net:aws
@@ -259,7 +257,7 @@ Note the presence of the `-N` telling the build not to deploy Nebula (as that is
 
 ### Create Example 3
 
-Let's say you wanted to build a CobaltStrike teamserver in AWS with both an HTTPS redirector that points to a server in digitalocean with the domain registar being AWS and a DNS redirector that points to a server in digitalocean with the domain registar being AWS, the command would be:
+Let's say you wanted to build a CobaltStrike teamserver in AWS with both an HTTPS redirector that points to a server in digitalocean with the domain registar being AWS and a DNS redirector that points to a server in digitalocean with the domain registrar being AWS, the command would be:
 
 ```bash
 ./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws

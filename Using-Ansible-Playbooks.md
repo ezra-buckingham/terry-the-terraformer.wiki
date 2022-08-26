@@ -1,6 +1,6 @@
 # Ansible Inventory Format
 
-Terry can build all types of servers. At runtime, Terry will dynamically generate an Ansible inventory file which will then be used to populate the playbook varaibles. The stucture of the inventory is as follows:
+Terry can build all types of servers. At runtime, Terry will dynamically generate an Ansible inventory file which will then be used to populate the playbook variables. The structure of the inventory is as follows:
 
 ```yaml
 all:
@@ -9,7 +9,7 @@ all:
       hosts:
         18.217.237.1:
           ansible_user: admin
-          domain_map: []
+          domain: None
           name: bare1
           nebula_ip: 10.0.0.4
           provider: aws
@@ -72,7 +72,41 @@ Using the inventory structure above, all servers are configured using Ansible. I
 In order to configure a "base" server with all the "base" configuration needed for all the other scripts to run, you can run the command below:
 
 ```bash
-ansible-playbook ./playbooks/prep-all-systems.yml -i ./path/to/inventory_file
+ansible-playbook ./playbooks/prep-all-systems.yml -i ./path/to/inventory_file 
 ```
 
 Additional configuration is made to each of the specific types of servers.
+
+# Adding a Playbook
+
+Since the needs of each team is different, your team may need to expand the capabilities of the playbooks. In order to do so, there is the `extended_plays` section in the configuration. In that section, you can define the path to a custom playbook as well as any extra variables you may want to run against the deployed resources.
+
+## Example of adding a Playbook
+
+If you wanted to set the hostnames of all `teamserver`s to "teamserver" whenever you run the `create` command.  Let's also assume you do not want to hardcode that new hostname into the playbook, but rather pass it in dynamically. You can easily do that by adding a custom playbook. 
+
+For this example, your playbook lives at `/tmp/set-hostname.yml` and looks like the following:
+
+```yaml
+---
+- name: Set custom hostname for teamservers
+  gather_facts: true
+  hosts: teamserver
+  become: true
+  tasks:
+
+  - name: Set the hostname of the teamserver to a new hostname
+    ansible.builtin.hostname:
+      name: "{{ new_hostname }}"
+
+```
+
+Now in your Terry configuration file, you may add the following to `ansible_configuration.extended_plays.create`:
+
+```yaml
+create:
+  - path: /tmp/set-hostname.yml
+    extra_vars:
+      new_hostname: "teamserver"
+```
+

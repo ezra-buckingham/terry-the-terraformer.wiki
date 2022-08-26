@@ -9,7 +9,7 @@ Bare servers are just that, they are bare with virtually nothing installed (exce
 
 # Teamserver
 
-Teamserver is used mostly for deploying C2 containers. Inside the Terraform mappings file, they are alloted more resources to handle more load.
+Teamserver is used mostly for deploying C2 containers. Inside the Terraform mappings file, they are alloted more resources to handle more load. Other than that, there is no special configuration deployed to the server.
 
 # Redirector
 
@@ -31,7 +31,7 @@ systemctl restart dns-redirector.service
 
 # Lighthouse
 
-Lighthouse servers are used to allow the Nebula subnet to communicate even when servers sit behing NAT's / firewalls.
+Lighthouse servers are used to allow the Nebula subnet to communicate even when servers sit behind NAT's / firewalls. The Lighthouse node will also ship all logs from the Filebeats off to Elastic via Logstash (see the [Logging Configuration](./Logging-Configuration.md) to learn more).
 
 # Mailserver
 
