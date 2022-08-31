@@ -16,12 +16,17 @@ cp config_example.yml config.yml
 
 3. Edit `config.yml` to your liking. At a minimum, edit the `default_users` map (of which the parent name is arbitrary) and `main_email`. Here is an example of what that should look like.
 
-```yaml
+```
+# ===================== Miscellaneous Configurations =====================
+ansible_configuration:
+  global:
+    main_email: # Email for SSL Cert Generation
+  # Default users for all systems
   default_users:
-    this-part-doesnt-matter:
-      user: terry # Username to be configured on the host
+    terry:
+      user: terry
       public_ip: 8.8.8.8 # Public IP of the user (this will be the only IP allowed in on port 22, SSH)
-      public_key: # SSH public key of the user
+      public_key: # Either public key value or path to the public key file
 ```
 
 >**Pro-Tip:** You can use a CIDR range instead of an IP address for the `public_ip`. You can also add multiple users with corresponding IPs/CIDRs, and SSH keys.
