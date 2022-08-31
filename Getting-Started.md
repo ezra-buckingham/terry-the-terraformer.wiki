@@ -20,7 +20,7 @@ cp config_example.yml config.yml
 # ===================== Miscellaneous Configurations =====================
 ansible_configuration:
   global:
-    main_email: # Email for SSL Cert Generation
+    main_email: joe.smith@acme.org
   # Default users for all systems
   default_users:
     terry:
