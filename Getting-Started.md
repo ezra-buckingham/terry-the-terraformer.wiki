@@ -1,39 +1,39 @@
-> **Warning**: Since the computer / server that runs Terry will dynamically generate SSH Keys / Certificates / etc, that computer or server **MUST BE SECURE**. If you are not comfortable with that, stop what you are doing, clap your hands 4 times, and sing Happy Birthday in a southern accent. No just kidding, but you have been warned.
+> **Warning**: Since the computer / server that runs Terry will dynamically generate SSH keys / certificates / etc, that device **MUST BE SECURE**. If you are not comfortable with that, stop what you are doing, clap your hands 4 times, and sing Happy Birthday in a southern accent. No just kidding, but you have been warned.
 
 Before following this setup, make sure you have `pip3` installed.
 
-1. Install all python dependencies by running:
+1. Install all Python dependencies by running:
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-2. Copy the `config_example.yml` file to `config.yml` (as Terry will default to looking for the config at that location, but you can put it elsewhere and use the `-c / --config` flag to point Terry to a different location)
+2. Copy `config_example.yml` to `config.yml`. Terry will look for the config at that location. You can store the config elsewhere and use the `-c / --config` flag to point Terry to that location.
 
 ```bash
 cp config_example.yml config.yml
 ```
 
-3. Change the `config.yml` to your liking. At the very least, you will want to change the `default_users` map (of which the parent name is arbitrary) and the `main_email`. An example of what the `default_users` map should look like is below.
+3. Edit `config.yml` to your liking. At the very least, change the `default_users` map (of which the parent name is arbitrary) and `main_email`. Here is an example of what that should look like.
 
 ```yaml
   default_users:
     this-part-doesnt-matter:
       user: terry # Username to be configured on the host
-      public_ip: 8.8.8.8 # Public IP of the user (as this will be the only IP allowed in port 22, SSH)
-      public_key: # SSH Key of the user
+      public_ip: 8.8.8.8 # Public IP of the user (this will be the only IP allowed in on port 22, SSH)
+      public_key: # SSH public key of the user
 ```
 
->**Pro-Tip:** If you want to use a CIDR range instead of an IP, you can provide that in the `public_ip` spot instead
+>**Pro-Tip:** You can use a CIDR range instead of an IP address for the `public_ip`. You can also add multiple users with corresponding IPs/CIDRs, and SSH keys.
 
-4. Copy the `./configurations/container_mappings_example.yml` file to `./configurations/container_mappings.yml` and update it by following the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly recommend you do)
+4. Copy `./configurations/container_mappings_example.yml` to `./configurations/container_mappings.yml`. Update it by following the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly recommend). This step must be performed even if you do not plan on using containers.
 
 ```bash
 cp configurations/container_mappings_example.yml configurations/container_mappings.yml
 ```
 
-5. Install Terraform (for the system you are on) or download the Terraform binary (if you download only the binary, make sure you add the path to the `config.yml` file)
-6. Install Nebula (for the system you are on) or download the Nebula binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use Nebula for your builds, ignore this step.
-7. Install Git (for the system you are on) or download the Git binary (if you download only the binary, make sure you add the path to the `config.yml` file). If you will not use `remote_configurations` for your builds, ignore this step.
+5. Install Terraform on your local system or download the binary. If you choose to download the binary, make sure you add the path to `config.yml`.
+6. Install Nebula on your local system or download the binary. If you choose to download the binary, make sure you add the path to `config.yml`. If you do not plan on using Nebula for your builds, you can ignore this step.
+7. Install Git on your local system or download the binary. If you choose to download the binary, make sure you add the path to `config.yml`. If you do not plan on using `remote_configurations` for your builds, you can ignore this step.
 
-Once all of this is done, you are ready to get started! Check out the [Usage Page](./Usage) to learn how to Terry can help you!
+Once all of this is complete, you are ready to get started. Check out the [Usage Page](./Usage) to learn how Terry can help you!
