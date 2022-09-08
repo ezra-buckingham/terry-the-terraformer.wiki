@@ -1,9 +1,9 @@
 Some of the most commonly asked questions about Terry!
 
-## Can I add multiple users / IP addresses to my builds?
+## Can I add multiple users and IP addresses to my builds?
 
 **Answer:** 
-Yes! Much like in the example configuration, you can create a new user key. Under the `ansible_configuration.default_users` you can create as many users as you would like.
+Yes! Under the `ansible_configuration.default_users` you can create as many users as you would like, each with a unique IP address or CIDR and SSH key.
 
 ```yml
   default_users:
@@ -17,26 +17,20 @@ Yes! Much like in the example configuration, you can create a new user key. Unde
       public_key: 
 ```
 
-## Can I use a CIDR range for the IP addresses in the config?
+## I want to add to my current deployment, but I do not know the server names or GUIDs to reference. Where can I find those?
 
 **Answer:** 
-Yes! 
+The server names, if not assigned using the command line are randomly generated (as are the GUIDs). In order to look those up, you can look in `<operation-name>/ansible/inventory/hosts` or `<operation-name>/.terry/build_manifest.yml`.
 
-
-## I want to add to my deployment, but do not know the server names or GUIDs to reference. Where can I find those?
-
-**Answer:** 
-The server names, if not assigned using the command line are randomly generated (as are the GUIDs). In order to look those up, you can look at the `<operation-name>/ansible/inventory/hosts` file or in the `<operation-name>/.terry/build_manifest.yml` file.
-
-## Why are there GUIDs assigned as names for resources?
+## Why are GUIDs assigned as names for resources?
 
 **Answer:**
-Since you may have multiple users who may use the same organization and may inadvertently use the same `<operation-name>`, a unique GUID is generated for each build and that is used for the core resources (like SSH keys where there is one per cloud, per deployment).
+Since you may have multiple users who may use the same organization and may inadvertently use the same `<operation-name>`, a unique GUID is generated for each build. That is used for the core resources like SSH keys where there is one per cloud, per deployment.
 
-## I am seeing some weird YAML error. How do I fix that?
+## I am seeing a weird YAML error. How can I fix that?
 
 **Answer:**
-YAML is a funky language and does have syntax rules just like any other programming language. If you see an error like below, you may want to try wrapping any strings / values in quotes and it also wouldn't hurt to read up on YAML syntax to avoid any gotchas in the future.
+YAML is a funky language that has syntax rules just like any other programming language. If you see an error like the one below, you may want to try wrapping any strings or values in quotes. It also would not hurt to read up on YAML syntax to avoid any gotchas in the future.
 
 ```python
 Traceback (most recent call last):
