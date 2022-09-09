@@ -1,7 +1,5 @@
 Terry deployments will build the same consistent folder structure. The contents of all _relevant_ folders and files is documented below.
 
-# Folder Structure
-
 ```ini
 <deployments_dir>
 |
