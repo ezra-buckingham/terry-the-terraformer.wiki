@@ -1,4 +1,4 @@
-Terry deployments will build the same consistent folder structure and the contents of all _relevant_ folders and files is documented below.
+Terry deployments will build the same consistent folder structure. The contents of all _relevant_ folders and files is documented below.
 
 # Folder Structure
 
@@ -7,8 +7,8 @@ Terry deployments will build the same consistent folder structure and the conten
 |
 └───<operation_name>
     |
-    ├───<operation_name>_key         # Private SSH Key for Resources
-    ├───<operation_name>_key.pub     # Public SSH Key for Resources
+    ├───<operation_name>_key         # Private SSH Key for resources
+    ├───<operation_name>_key.pub     # Public SSH Key for resources
     |
     ├───.terry
     |   └───build_manifest.yml       # Configuration file showing all resources in the build as well as global build 
@@ -18,13 +18,13 @@ Terry deployments will build the same consistent folder structure and the conten
     |   ├───env                      # DO NOT TOUCH
     |   ├───extra_vars               # YAML files containing the remote_configurations as defined in the config.yml
     |   └───inventory
-    |       └───hosts                # Ansible Inventory file (with all playbook vars)
+    |       └───hosts                # Ansible inventory file (with all playbook vars)
     |
     ├───nebula
-    |   ├───ca.crt                   # Root Nebula Certificate
-    |   ├───ca.key                   # Root Nebula Key
-    |   ├───<host_1_uuid>.crt        # <host_1> Nebula Certificate
-    |   ├───<host_1_uuid>.key        # <host_1> Nebula Key
+    |   ├───ca.crt                   # Root Nebula certificate
+    |   ├───ca.key                   # Root Nebula key
+    |   ├───<host_1_uuid>.crt        # <host_1> Nebula certificate
+    |   ├───<host_1_uuid>.key        # <host_1> Nebula key
     |   ├───...
     |
     ├───terraform
