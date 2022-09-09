@@ -7,8 +7,8 @@ Terry deployments will build the same consistent folder structure. The contents 
 |
 └───<operation_name>
     |
-    ├───<operation_name>_key         # Private SSH Key for resources
-    ├───<operation_name>_key.pub     # Public SSH Key for resources
+    ├───<operation_name>_key         # Private SSH key for resources
+    ├───<operation_name>_key.pub     # Public SSH key for resources
     |
     ├───.terry
     |   └───build_manifest.yml       # Configuration file showing all resources in the build as well as global build 
