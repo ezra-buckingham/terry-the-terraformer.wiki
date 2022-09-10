@@ -168,37 +168,41 @@ The subcommands are all the deployable resources.
 The `server` subcommand allows an operator to build a server resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
 
 ```
-Usage: terry.py [create|add] server [OPTIONS]
+Usage: terry.py create server [OPTIONS]
 
   Create a server resource
 
 Options:
-  -p, --provider [aws|digitalocean]
+  -p, --provider [aws|digitalocean|azure|google|linode]
                                   The cloud provider to use when creating the
                                   server  [required]
-  -t, --type [bare|categorize|teamserver|lighthouse|redirector]
+  -t, --type [bare|categorize|teamserver|lighthouse|redirector|mailserver]
                                   The type of server to create  [required]
   -sN, --name TEXT                Name of the server (used for creating
                                   corresponding DNS records if you use the
                                   "domain" command)
-  -cT, --container TEXT           Containers to install onto the server
+  -cT, --container TEXT           Containers to install onto the server (must
+                                  be defined in container_mappings.yml to be
+                                  used)
   -rT, --redirector_type [http|https|dns|custom]
-                                  Type redirector to build, with optional
-                                  domain specified for that redirector
-                                  formatted as
-                                  "<provider>:<protocol>:<domain>:<registrar>"
-                                  (Example: https redirector in AWS at domain
-                                  example.com with registrar AWS should be
-                                  "aws:https:example.com:aws)"
-  -r2, --redirect_to TEXT         Domain to redirect to / impersonate (only
-                                  deployed with categorize servers)
+                                  Type redirector to build (options are
+                                  ['http', 'https', 'dns', 'custom'])
+  -r2, --redirect_to TEXT         Name / UUID of server to redirect to (or
+                                  just a FQDN / IP address for static
+                                  redirection)
+  -dI, --domain_to_impersonate TEXT
+                                  FQDN of the domain to impersonate when
+                                  traffic that doesn't match your C2
+                                  redirection rules hits a redirector (or just
+                                  domain to impersonate for categorization
+                                  server)
   -d, --fqdn TEXT                 Domain and registrar to use in creation of
                                   an A record for the resource formatted as
                                   "<domain>:<registrar>" (Example: domain
                                   example.com with registrar aws should be
                                   "example.com:aws)"
-  -h, --how-use, --freaking-help-plz, --help, --stupid-terry
-                                  Show this message and exit
+  -h, --how-use, --help, --freaking-help-plz, --stupid-terry
+                                  Show this message and exit.
 ```
 
 ## Domain - `domain`
@@ -206,12 +210,12 @@ Options:
 The `domain` subcommand allows an operator to build a domain / DNS resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
 
 ```
-Usage: terry.py [create|add] domain [OPTIONS]
+Usage: terry.py create domain [OPTIONS]
 
   Create a domain resource
 
 Options:
-  -p, --provider [aws|digitalocean|namecheap|godaddy]
+  -p, --provider [aws|digitalocean|azure|google|linode|namecheap|cloudflare|godaddy]
                                   The cloud/infrastructure provider to use
                                   when creating the server  [required]
   -d, --domain TEXT               FQDN to use in creation of an record type
@@ -219,7 +223,7 @@ Options:
                                   will be used)  [required]
   -t, --type TEXT                 The type of record to create
   -v, --value TEXT                Value of the record (use this if you have a
-                                  STATIC DNS record that doesn't depend on
+                                  STATIC DNS record that does not depend on
                                   dynamic data returned from Terraform)
   -sN, --server_name TEXT         Name / UUID of the server resource whose
                                   public IP that you want to populate the
