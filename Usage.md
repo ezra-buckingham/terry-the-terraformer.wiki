@@ -113,7 +113,7 @@ Commands:
 
 ## Destroy
 
-The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destroy all files / folders associated with the operation and can do so using the `-r / --recursive` flag.
+The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destroy all files / folders associated with the operation and can do so using the `-r / --recursive` flag. Before destroying any resources, Terry will parse the ` <operation_name>/.terry/build_manifest.yml` file from the operation directory to see what providers were used and validate that all required credentials exist to destroy the resources. If you want to skip this check the `-f / --force` flag can be used and Terraform will attempt to destroy all resources.
 
 ```
 Usage: terry.py destroy [OPTIONS]
