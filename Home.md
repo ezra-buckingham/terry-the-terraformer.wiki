@@ -1,4 +1,4 @@
-# ⚠️ Disclaimer
+# Disclaimer ⚠️
 
 Before adding to Terry, you must read and understand all the design paradigms that went into building Terry as some of them will directly impact how you add to the project. You will need accounts and API credentials with the cloud providers you want to use.
 
