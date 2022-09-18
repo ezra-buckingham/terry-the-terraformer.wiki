@@ -1,4 +1,4 @@
-Using Terry is relatively easy. Start by checking out the [Getting Started](./Home#getting-started--warnings). Once finished, you can start leveraging the power of Terry! 
+Using Terry is relatively easy. Start by reading [Getting Started](./Home#getting-started--warnings). Once finished, you can start leveraging the power of Terry! 
 
 ```text
 Usage: terry.py [OPTIONS] COMMAND [ARGS]...
