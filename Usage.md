@@ -1,4 +1,4 @@
-Using Terry is relatively easy. Start by reading [Getting Started](./Home#getting-started--warnings). Once finished, you can start leveraging the power of Terry! 
+Using Terry is relatively easy. Start by reading [Getting Started](./Home#getting-started--warnings). Once finished, start leveraging the power of Terry! 
 
 ```text
 Usage: terry.py [OPTIONS] COMMAND [ARGS]...
@@ -71,13 +71,13 @@ Commands:
   refresh      Refresh the deployment state and map results back to an...
 ```
 
-# Base Commands (Action Commands)
+# Base Commands (action commands)
 
-There are base commands and sub-commands. Think of the base commands as the action and sub-commands as the tangible infrastructure.
+There are base commands and subcommands. Think of the base commands as the action and subcommands as the tangible infrastructure.
 
 ## Create
 
-The `create` command is the base command for creating a brand new operation of name `-o <operation_name>`. When running this command, it will create the basic [folder structure](./Folder-Structure) for the deployment. If the `<operation_name>` already exists, you will see errors and may use the `-f / --force` flag, **but this can cause orphan Terraform resources and or destroy you existing infrastructure** so use it with caution. When creating a deployment, you can use any of the subcommands chained together to create as many resources as you need.
+Used for creating a new operation (`-o <operation_name>`). When running this command, Terry will create the basic [folder structure](./Folder-Structure) for the deployment. If the `<operation_name>` already exists, you will see errors. You can use the `-f / --force` flag, **but this can cause orphan Terraform resources and/or destroy your existing infrastructure**. Use it with caution! When creating a new operation, you can use any of the subcommands chained together to create as many resources as you need.
 
 ```
 Usage: terry.py create [OPTIONS] COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...
@@ -95,7 +95,7 @@ Commands:
 
 ## Add
 
-The `add` command is used to add to an existing deployment. By default, Terry will load in the ` <operation_name>/.terry/build_manifest.yml` file from the operation directory and fully regenerate the Terraform plan from that as well as the added resources and then re-run Ansible against all hosts (this may change in the future and only run against added hosts).
+Used to add to an existing operation. By default, Terry will load in the `<operation_name>/.terry/build_manifest.yml` from the operation directory and fully regenerate the Terraform plan from that as well as the added resources. Then re-run Ansible against all servers. This may change in the future and only run against added servers.
 
 ```
 Usage: terry.py add [OPTIONS] COMMAND [ARGS]...
@@ -113,7 +113,7 @@ Commands:
 
 ## Destroy
 
-The `destroy` command is used to destroy the Terraform resources in an operation. You may also want to destroy all files / folders associated with the operation and can do so using the `-r / --recursive` flag. Before destroying any resources, Terry will parse the ` <operation_name>/.terry/build_manifest.yml` file from the operation directory to see what providers were used and validate that all required credentials exist to destroy the resources. If you want to skip this check the `-f / --force` flag can be used and Terraform will attempt to destroy all resources.
+Used to destroy Terraform resources in an operation. You may also want to destroy all files and folders associated with the operation. You can do this with the `-r / --recursive` flag. Before destroying any resources, Terry will parse ` <operation_name>/.terry/build_manifest.yml` from the operation directory to see what providers were used and validate that all required credentials exist to destroy the resources. If you want to skip this check, use the `-f / --force` flag. Terraform will attempt to destroy all resources.
 
 ```
 Usage: terry.py destroy [OPTIONS]
@@ -129,7 +129,7 @@ Options:
 
 ## Reconfigure
 
-The `reconfigure` command will load in the `<operation_name>/.terry/build_manifest.yml` file from the operation directory and pull down all `remote_configurations` as defined in the `config.yml` and re-run all Ansible playbooks with the updated `remote_configurations`.
+Will load `<operation_name>/.terry/build_manifest.yml` from the operation directory and pull down all `remote_configurations` as defined in the `config.yml` and re-run all Ansible playbooks with the updated `remote_configurations`.
 
 ```
 Usage: terry.py reconfigure [OPTIONS]
@@ -142,11 +142,11 @@ Options:
                                   Show this message and exit.
 ```
 
-The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public ssh key, and public ip address), Terry will reload those, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for everyone. I realize that is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the ssh key manually and run all playbooks manually.
+The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public IP address/CIDR, and public ssh key), Terry will reload those values, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for everyone. I realize this is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the SSH key manually and run all playbooks manually.
 
 ## Refresh
 
-The `refresh` command will refresh the Terraform state and map the updated information back to the `<operation_name>/.terry/build_manifest.yml` file.
+Refresh the Terraform state and map the updated information back `<operation_name>/.terry/build_manifest.yml`.
 
 ```
 Usage: terry.py refresh [OPTIONS]
@@ -159,13 +159,13 @@ Options:
                                   Show this message and exit.
 ```
 
-# Subcommands (Resource Commands)
+# Subcommands (resource commands)
 
 The subcommands are all the deployable resources.
 
 ## Server - `server`
 
-The `server` subcommand allows an operator to build a server resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
+Used to build a server resource. Can be used when the `create` or `add` command is ran.
 
 ```
 Usage: terry.py create server [OPTIONS]
