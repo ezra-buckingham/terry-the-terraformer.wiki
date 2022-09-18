@@ -95,7 +95,7 @@ Commands:
 
 ## Add
 
-Used to add to an existing operation. By default, Terry will load in the `<operation_name>/.terry/build_manifest.yml` from the operation directory and fully regenerate the Terraform plan from that as well as the added resources. Then re-run Ansible against all servers. This may change in the future and only run against added servers.
+Used to add to an existing operation. By default, Terry will load `<operation_name>/.terry/build_manifest.yml` from the operation directory and fully regenerate the Terraform plan from that as well as the added resources, then re-run Ansible against all servers. This may change in the future and only run against added servers.
 
 ```
 Usage: terry.py add [OPTIONS] COMMAND [ARGS]...
@@ -113,7 +113,7 @@ Commands:
 
 ## Destroy
 
-Used to destroy Terraform resources in an operation. You may also want to destroy all files and folders associated with the operation. You can do this with the `-r / --recursive` flag. Before destroying any resources, Terry will parse ` <operation_name>/.terry/build_manifest.yml` from the operation directory to see what providers were used and validate that all required credentials exist to destroy the resources. If you want to skip this check, use the `-f / --force` flag. Terraform will attempt to destroy all resources.
+Used to destroy Terraform resources in an operation. You may also want to destroy all files and folders associated with the operation. You can do this with the `-r / --recursive` flag. Before destroying any resources, Terry will parse ` <operation_name>/.terry/build_manifest.yml` from the operation directory to see what cloud providers were used and validate that all required credentials exist to destroy the resources. If you want to skip this check, use the `-f / --force` flag. Using Terraform, Terry will attempt to destroy all resources.
 
 ```
 Usage: terry.py destroy [OPTIONS]
@@ -129,7 +129,7 @@ Options:
 
 ## Reconfigure
 
-Will load `<operation_name>/.terry/build_manifest.yml` from the operation directory and pull down all `remote_configurations` as defined in the `config.yml` and re-run all Ansible playbooks with the updated `remote_configurations`.
+Will load `<operation_name>/.terry/build_manifest.yml` from the operation directory and pull down all `remote_configurations` as defined in `config.yml` and re-run all Ansible playbooks with the updated `remote_configurations`.
 
 ```
 Usage: terry.py reconfigure [OPTIONS]
@@ -142,7 +142,7 @@ Options:
                                   Show this message and exit.
 ```
 
-The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public IP address/CIDR, and public ssh key), Terry will reload those values, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for everyone. I realize this is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the SSH key manually and run all playbooks manually.
+The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public IP address/CIDR, and public ssh key), Terry will reload those values, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for all servers. I realize this is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the SSH key manually and run all playbooks manually.
 
 ## Refresh
 
@@ -165,7 +165,7 @@ The subcommands are all the deployable resources.
 
 ## Server - `server`
 
-Used to build a server resource. Can be used when the `create` or `add` command is ran.
+Used to build a server resource. It can be used when the `create` or `add` command is run.
 
 ```
 Usage: terry.py create server [OPTIONS]
@@ -207,7 +207,7 @@ Options:
 
 ## Domain - `domain`
 
-The `domain` subcommand allows an operator to build a domain / DNS resource for the given operation. This subcommand can be used when the `create` or `add` command is run.
+Allows an operator to build a domain or DNS resource. This subcommand can be used when the `create` or `add` command is run.
 
 ```
 Usage: terry.py create domain [OPTIONS]
