@@ -13,7 +13,7 @@ Yes! Under the `ansible_configuration.default_users` you can create as many user
       public_key: 
     terry2:
       user: terry2
-      public_ip: 8.8.8.8
+      public_ip: 8.8.4.4
       public_key: 
 ```
 
