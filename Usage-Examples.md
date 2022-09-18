@@ -7,7 +7,7 @@ Below are some example of using the `create` command.
 
 ### Create Example 1
 
-To build a categorization server hosted on AWS with the domain registrar being AWS, the command(s) would be:
+Build a categorization server hosted on AWS with the domain registrar of AWS.
 
 Short-hand Command:
 
@@ -21,7 +21,7 @@ Fully Qualified Command:
 ./terry.py --config config.yml --operation categorization_server --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
 ```
 
-Note the presence of the `-N` / `--no_nebula` telling the build not to deploy Nebula and the `-Ne` / `--no_elastic` telling the build to not configure Elastic logging for the server (as that is not needed, since there is only one server in the deployment). Also, just for fun, the `-v` is used for verbose output to show you all the things Terry is doing in the background.
+Note the presence of the `-N` / `--no_nebula` flag telling the build not to deploy Nebula and the `-Ne` / `--no_elastic` telling the build to not configure Elastic logging for the server (as that is not needed, since there is only one server in the deployment). Also, just for fun, the `-v` is used for verbose output to show you all the things Terry is doing in the background.
 
 ### Create Example 2
 
