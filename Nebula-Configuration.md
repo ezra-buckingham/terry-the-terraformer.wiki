@@ -6,7 +6,7 @@ Nebula will allow for secure communications across all nodes in a deployment, ev
 
 # Opting out of Nebula
 
-By default, Terry will deploy Nebula to all nodes in a deployment, unless you explicitly tell Terry not to use Nebula. This can be done using the `-N / --no_nebula` flag. 
+By default, Terry will deploy Nebula to all nodes in a deployment. Nebula can be disabled with the `-N / --no_nebula` flag. 
 
 # Configuration
 
