@@ -1,4 +1,4 @@
-Using Terry is relatively easy. First thing's first, check out the [Getting Started](./Home#getting-started--warnings). Once that is all complete, you can start leveraging the power of Terry! 
+Using Terry is relatively easy. Start by checking out the [Getting Started](./Home#getting-started--warnings). Once finished, you can start leveraging the power of Terry! 
 
 ```text
 Usage: terry.py [OPTIONS] COMMAND [ARGS]...
@@ -73,7 +73,7 @@ Commands:
 
 # Base Commands (Action Commands)
 
-There are base commands and sub-commands. Think of the base commands as the "action" and then the subcommands as the tangible infrastructure.
+There are base commands and sub-commands. Think of the base commands as the action and sub-commands as the tangible infrastructure.
 
 ## Create
 
