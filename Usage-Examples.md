@@ -5,7 +5,7 @@ In order to familiarize yourself with some of the syntax, I have included some e
 
 Below are some examples of using the `create` command.
 
-### Create Example 1
+### Example 1
 
 Build a categorization server hosted in AWS with a domain registrar of AWS.
 
@@ -23,7 +23,7 @@ Fully Qualified Command:
 
 Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging (as that is not needed, since there is only one server in the deployment). Also, the `-v` flag is used for verbose output to show you all the things Terry is doing in the background.
 
-### Create Example 2
+### Example 2
 
 Build a standalone teamserver hosted in DigitalOcean with Cobalt Strike, no redirectors, with logs being sent to an Elastic Server at `elastic.example.com`.
 
@@ -41,7 +41,7 @@ Fully Qualified Command:
 
 Note the `-N` flag instructing Terry not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
 
-### Create Example 3
+### Example 3
 
 Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to a server in DigitalOcean, with the domain registrar being AWS, and a DNS redirector that points to a server in DigitalOcean, with the domain registrar being AWS.
 
@@ -49,7 +49,7 @@ Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to 
 ./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
 ```
 
-### Create Example 4
+### Example 4
 
 Build the same as above, but have a second domain pointed to the HTTPS redirector. To do this, you first need to give a name of the HTTPs redirector using the `-sN / --server_name` flag and create an additional `domain` object.
 
@@ -61,7 +61,7 @@ Build the same as above, but have a second domain pointed to the HTTPS redirecto
 
 Below are some example of using the `destroy` command.
 
-### Destroy Example 1
+### Example 1
 
 Destroy an operation you previously built with the name `sept18`, but keep all the files that were associated with the operation.
 
@@ -69,7 +69,7 @@ Destroy an operation you previously built with the name `sept18`, but keep all t
 ./terry.py -o sept18 destroy
 ```
 
-### Destroy Example 2
+### Example 2
 
 Destroy an operation you previously built with the name of `sept18` and delete all the files that were associated with the operation.
 
