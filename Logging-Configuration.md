@@ -4,7 +4,7 @@ As a Red Team operator, my priorities are to hit all my objectives **and** have 
 
 # Opting out of ELK Logging
 
-Unless you explicitly tell Terry not to use ELK logging, Terry will deploy `filebeat` to all nodes in a deployment and `logstash` to the Lighthouse node. ELK logging can be disabled with the `-Ne / --no_elastic` flag.
+By default, Terry will deploy `filebeat` to all nodes in a deployment and `logstash` to the Lighthouse node. ELK logging can be disabled with the `-Ne / --no_elastic` flag.
 
 # Configuration
 
