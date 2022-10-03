@@ -35,6 +35,7 @@ ansible_configuration:
 
 ```bash
 cp configurations/container_mappings_example.yml configurations/container_mappings.yml
+cp configurations/terraform_mappings_example.yml configurations/terraform_mappings.yml
 ```
 
 5. Install Terraform on your local system or download the binary. If you choose to download the binary, make sure you add the path to `config.yml`.
