@@ -12,13 +12,13 @@ Build a categorization server hosted in AWS with a domain registrar of AWS.
 Short-hand Command:
 
 ```bash
-./terry.py -o categorization_server -N -Ne -v server -p aws -t categorize -dI techelevator.com -d focusfireandsecuity.net:aws
+./terry.py -o test1 -N -Ne -v server -p aws -t categorize -dI techelevator.com -d focusfireandsecuity.net:aws
 ```
 
 Fully Qualified Command:
 
 ```bash
-./terry.py --config config.yml --operation categorization_server --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
+./terry.py --config config.yml --operation test1 --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
 ```
 
 Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging (as that is not needed, since there is only one server in the deployment). Also, the `-v` flag is used for verbose output to show you all the things Terry is doing in the background.
@@ -30,13 +30,13 @@ Build a standalone teamserver hosted in DigitalOcean with Cobalt Strike, no redi
 Short-hand Command:
 
 ```bash
-./terry.py -o standalone_teamserver -N -v -eS elastic.example.com -eK <your_elastic_api_key> create server -p digitalocean -t teamserver -cT cobaltstrike
+./terry.py -o test2 -N -v -eS elastic.example.com -eK <your_elastic_api_key> create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
 
 Fully Qualified Command:
 
 ```bash
-./terry.py -o standalone_teamserver -N create server -p digitalocean -t teamserver -cT cobaltstrike
+./terry.py -o test2 -N create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
 
 Note the `-N` flag instructing Terry not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
@@ -46,7 +46,7 @@ Note the `-N` flag instructing Terry not to deploy Nebula (as that is not needed
 Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to a server in DigitalOcean, with the domain registrar being AWS, and a DNS redirector that points to a server in DigitalOcean, with the domain registrar being AWS.
 
 ```bash
-./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
+./terry.py -o test3 create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
 ```
 
 ### Example 4
@@ -54,7 +54,7 @@ Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to 
 Build the same as above, but have a second domain pointed to the HTTPS redirector. To do this, you first need to give a name of the HTTPs redirector using the `-sN / --server_name` flag and create an additional `domain` object.
 
 ```bash
-./terry.py -o teamserver_with_redir create server -p aws -t teamserver -cT cobaltstrike server -t redirector -sN httpsredir -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws domain -sN httpsredir -p namecheap -d second.domain.com -t A
+./terry.py -o test4 server -p aws -t teamserver -cT cobaltstrike server -t redirector -sN httpsredir -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws domain -sN httpsredir -p namecheap -d second.domain.com -t A
 ```
 
 ## Destroy Examples
@@ -71,7 +71,7 @@ Destroy an operation you previously built with the name `sept18`, but keep all t
 
 ### Example 2
 
-Destroy an operation you previously built with the name of `sept18` and delete all the files that were associated with the operation.
+Destroy an operation you previously built with the name `sept18` and delete all the files that were associated with the operation.
 
 ```bash
 ./terry.py -o sept18 destroy -r
