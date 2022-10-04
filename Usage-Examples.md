@@ -10,7 +10,7 @@ Below are some examples of using the `create` command.
 * Build a categorization server hosted in AWS with a domain registrar of AWS
 * Skip setting up Nebula
 * Skip setting up Logstash / Filebeats
-* Use verbose output
+* Use verbose output to show all the things Terry is doing in the background.
 
 Short-hand Command:
 
@@ -24,7 +24,7 @@ Fully Qualified Command:
 ./terry.py --config config.yml --operation test1 --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
 ```
 
-Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging (as that is not needed, since there is only one server in the deployment). Also, the `-v` flag is used for verbose output to show you all the things Terry is doing in the background.
+Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging (as that is not needed, since there is only one server in the deployment).
 
 ### Example 2
 
