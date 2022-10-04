@@ -66,21 +66,21 @@ Below are some example of using the `destroy` command.
 
 ### Example 1
 
-Destroy an operation you previously built with the name `sept18`, but keep all the files that were associated with the operation.
+Destroy an operation you previously built with the name `test1` and **keep** all the files that were associated with the operation.
 
 ```bash
-./terry.py -o sept18 destroy
+./terry.py -o test1 destroy
 ```
 
 ### Example 2
 
-Destroy an operation you previously built with the name `sept18` and delete all the files that were associated with the operation.
+Destroy an operation you previously built with the name `test1` and **delete** all the files that were associated with the operation.
 
 ```bash
-./terry.py -o sept18 destroy -r
+./terry.py -o test1 destroy -r
 ```
 
-The `-r / --recursive` flag will recursively delete all files and folders associated with the `sept18`.
+The `-r / --recursive` flag will recursively delete all files and folders associated with `test1`.
 
 ## Pro Tip
 
