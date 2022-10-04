@@ -42,7 +42,7 @@ Short-hand Command:
 Fully Qualified Command:
 
 ```bash
-./terry.py -o test2 -N create server -p digitalocean -t teamserver -cT cobaltstrike
+./terry.py -o test2 -N -v create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
 
 Again, note that Nebula is not needed since there is only one server in this deployment.
