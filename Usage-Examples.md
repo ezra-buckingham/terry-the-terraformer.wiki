@@ -66,7 +66,7 @@ Below are some example of using the `destroy` command.
 
 ### Example 1
 
-Destroy an operation you previously built with the name `test1` and **keep** all the files that were associated with the operation.
+Destroy an operation you previously built with the name `test1` and **keep** all the files and folders that were associated with the operation.
 
 ```bash
 ./terry.py -o test1 destroy
@@ -74,7 +74,7 @@ Destroy an operation you previously built with the name `test1` and **keep** all
 
 ### Example 2
 
-Destroy an operation you previously built with the name `test1` and **delete** all the files that were associated with the operation.
+Destroy an operation you previously built with the name `test1` and **delete** all the files and folders that were associated with the operation.
 
 ```bash
 ./terry.py -o test1 destroy -r
