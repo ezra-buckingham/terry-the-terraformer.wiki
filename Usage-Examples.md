@@ -7,7 +7,10 @@ Below are some examples of using the `create` command.
 
 ### Example 1
 
-Build a categorization server hosted in AWS with a domain registrar of AWS.
+* Build a categorization server hosted in AWS with a domain registrar of AWS
+* Skip setting up Nebula
+* Skip setting up Logstash / Filebeats
+* Use verbose output
 
 Short-hand Command:
 
