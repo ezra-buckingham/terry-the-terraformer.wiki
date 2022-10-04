@@ -10,7 +10,7 @@ Below are some examples of using the `create` command.
 * Skip setting up Nebula
 * Skip setting up Logstash / Filebeats
 * Use verbose output to show all the things Terry is doing in the background.
-* Build a categorization server hosted in AWS with a domain registrar of AWS
+* Build a categorization server hosted on AWS with a domain registrar of AWS
 
 Short-hand Command:
 
@@ -31,7 +31,7 @@ Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry
 * Skip setting up Nebula
 * Use verbose output
 * Send logs to an Elastic server at `elastic.example.com`.
-* Build a teamserver hosted in DigitalOcean with a Cobalt Strike container
+* Build a teamserver hosted on DigitalOcean with a Cobalt Strike container
 
 Short-hand Command:
 
@@ -49,10 +49,13 @@ Again, note that Nebula is not needed since there is only one server in this dep
 
 ### Example 3
 
-Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to a server in DigitalOcean, with the domain registrar being AWS, and a DNS redirector that points to a server in DigitalOcean, with the domain registrar being AWS.
+* Use verbose output
+* Build a teamserver hosted in AWS with a Cobalt Strike container
+* Build a HTTPS redirector hosted on DigitalOcean with a domain registrar of AWS
+* Build a DNS redirector hosted on DigitalOcean with a domain registrar of AWS
 
 ```bash
-./terry.py -o test3 create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
+./terry.py -o test3 -v create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
 ```
 
 ### Example 4
