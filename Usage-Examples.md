@@ -28,7 +28,10 @@ Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry
 
 ### Example 2
 
-Build a standalone teamserver hosted in DigitalOcean with Cobalt Strike, no redirectors, with logs being sent to an Elastic Server at `elastic.example.com`.
+* Skip setting up Nebula
+* Use verbose output
+* Send logs to an Elastic server at `elastic.example.com`.
+* Build a teamserver hosted in DigitalOcean with a Cobalt Strike container
 
 Short-hand Command:
 
