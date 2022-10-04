@@ -1,6 +1,14 @@
 > **Warning**: Since the computer / server that runs Terry will dynamically generate SSH keys / certificates / etc, that device **MUST BE SECURE**. If you are not comfortable with that, stop what you are doing, clap your hands 4 times, and sing Happy Birthday in a southern accent. No just kidding, but you have been warned.
 
-Before following this guide, make sure that you have `pip3` installed.
+Before following this guide, make sure that you have `pip3` and Terraform installed.
+
+```bash
+https://www.terraform.io/downloads
+Ubuntu/Debian > LINUX BINARY DOWNLOAD > Amd64
+unzip <package>
+mv terraform /usr/local/bin/
+rm <package>
+```
 
 1. Install Python dependencies.
 
