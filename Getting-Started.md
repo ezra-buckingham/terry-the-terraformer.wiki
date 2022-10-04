@@ -29,7 +29,7 @@ ansible_configuration:
       public_key: # Either public key value or path to the public key file
 ```
 
->**Pro Tip:** You can use a CIDR instead of an IP address for the `public_ip`. You can also add multiple users with corresponding IPs/CIDRs, and SSH keys. Example: add a user for each of your red team operators.
+**Pro Tip:** You can use a CIDR instead of an IP address for the `public_ip`. You can also add multiple users with corresponding IPs/CIDRs, and SSH keys. Example: add a user for each of your red team operators.
 
 4. Copy `./configurations/container_mappings_example.yml` to `./configurations/container_mappings.yml`. Update it by following the [Adding a Container](./Adding-to-Terry) documentation (only if you plan to build your resources with containers using the `-cT` flag, which I highly recommend). This step must be performed even if you do not plan on using containers. Additionally you will need to copy `./configurations/terraform_mappings_example.yml` to `./configurations/terraform_mappings.yml`.
 
