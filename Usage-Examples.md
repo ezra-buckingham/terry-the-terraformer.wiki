@@ -24,7 +24,7 @@ Fully Qualified Command:
 ./terry.py --config config.yml --operation test1 --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
 ```
 
-Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging (as that is not needed, since there is only one server in the deployment).
+Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging. This is not needed since there is only one server in this deployment.
 
 ### Example 2
 
