@@ -45,6 +45,8 @@ Fully Qualified Command:
 ./terry.py -o test2 -N create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
 
+Again, note that Nebula is not needed since there is only one server in this deployment.
+
 ### Example 3
 
 Build a Cobalt Strike teamserver in AWS with an HTTPS redirector that points to a server in DigitalOcean, with the domain registrar being AWS, and a DNS redirector that points to a server in DigitalOcean, with the domain registrar being AWS.
