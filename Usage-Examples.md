@@ -7,10 +7,10 @@ Below are some examples of using the `create` command.
 
 ### Example 1
 
-* Build a categorization server hosted in AWS with a domain registrar of AWS
 * Skip setting up Nebula
 * Skip setting up Logstash / Filebeats
 * Use verbose output to show all the things Terry is doing in the background.
+* Build a categorization server hosted in AWS with a domain registrar of AWS
 
 Short-hand Command:
 
@@ -44,8 +44,6 @@ Fully Qualified Command:
 ```bash
 ./terry.py -o test2 -N create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
-
-Note the `-N` flag instructing Terry not to deploy Nebula (as that is not needed, since there is only one server in the deployment).
 
 ### Example 3
 
