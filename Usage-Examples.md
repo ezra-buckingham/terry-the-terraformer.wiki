@@ -79,7 +79,7 @@ Destroy an operation you previously built with the name `sept18` and delete all 
 
 The `-r / --recursive` flag will recursively delete all files and folders associated with the `sept18`.
 
-# Pro-tips
+## Pro Tip
 
 When you set a username/password/API key for a variable, build a single command that you can copy and paste to set all your environment variables. Doing this makes it so you do not need to store credentials in the config or pass them in as CLI args each time you run Terry.
 
