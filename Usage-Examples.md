@@ -55,7 +55,7 @@ Again, note that Nebula is not needed since there is only one server in this dep
 * Build a DNS redirector hosted on DigitalOcean with a domain registrar of AWS
 
 ```bash
-./terry.py -o test3 -v create server -p aws -t teamserver -cT cobaltstrike server -t redirector -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws
+./terry.py -o test3 -v create server -p aws -t teamserver -cT cobaltstrike server -p digitalocean -t redirector -rT https -d httpsc2.example.com:aws server -p digitalocean -t redirector -rT dns -d dnsc2.example.com:aws
 ```
 
 ### Example 4
@@ -63,7 +63,7 @@ Again, note that Nebula is not needed since there is only one server in this dep
 Build the same as above, but have a second domain pointed to the HTTPS redirector. To do this, you first need to give a name of the HTTPs redirector using the `-sN / --server_name` flag and create an additional `domain` object.
 
 ```bash
-./terry.py -o test4 -v server -p aws -t teamserver -cT cobaltstrike server -t redirector -sN httpsredir -p digitalocean -rT https -d httpsc2.example.com:aws server -t redirector -p digitalocean -rT dns -d dnsc2.example.com:aws domain -sN httpsredir -p namecheap -d second.domain.com -t A
+./terry.py -o test4 -v create server -p aws -t teamserver -cT cobaltstrike server -p digitalocean -t redirector -rT https -sN httpsredir -d httpsc2.example.com:aws server -p digitalocean -t redirector -rT dns -d dnsc2.example.com:aws domain -sN httpsredir -p namecheap -d second.domain.com -t A
 ```
 
 ## Destroy Examples
