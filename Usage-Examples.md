@@ -33,16 +33,8 @@ Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry
 * Send logs to an Elastic server at `elastic.example.com`.
 * Build a teamserver hosted on DigitalOcean with a Cobalt Strike container
 
-Short-hand Command:
-
 ```bash
 ./terry.py -o test2 -N -v -eS elastic.example.com -eK <your_elastic_api_key> create server -p digitalocean -t teamserver -cT cobaltstrike
-```
-
-Fully Qualified Command:
-
-```bash
-./terry.py -o test2 -N -v create server -p digitalocean -t teamserver -cT cobaltstrike
 ```
 
 Again, note that Nebula is not needed since there is only one server in this deployment.
