@@ -50,7 +50,7 @@ Again, note that Nebula is not needed since there is only one server in this dep
 ### Example 3
 
 * Use verbose output
-* Build a teamserver hosted in AWS with a Cobalt Strike container
+* Build a teamserver hosted on AWS with a Cobalt Strike container
 * Build a HTTPS redirector hosted on DigitalOcean with a domain registrar of AWS
 * Build a DNS redirector hosted on DigitalOcean with a domain registrar of AWS
 
