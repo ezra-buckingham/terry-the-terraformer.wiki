@@ -22,7 +22,7 @@ python3 -m pip install -r requirements.txt
 cp config_example.yml config.yml
 ```
 
-3. Edit `config.yml` to your liking. At a minimum, edit the `default_users` map (of which the parent name is arbitrary) and `main_email`. Here is an example of what that should look like.
+3. Edit `config.yml` to your liking. At a minimum, edit the `main_email` and `default_users` map (of which the parent name is arbitrary). Here is an example of what that should look like.
 
 ```
 # ===================== Miscellaneous Configurations =====================
