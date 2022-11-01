@@ -2,7 +2,7 @@ Terry was intended to be built off of by modifying configurations and adding new
 
 # Adding a Provider (Base Implementation)
 
-1. Inside the [Terraform mappings file template folder](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings.yml) add the provider with the following format:
+1. Inside the [Terraform mappings file template folder](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/terraform_mappings_example.yml) add the provider with the following format:
 
 ```yaml
 <provider_name>:
@@ -72,11 +72,11 @@ And that is all, now you can use your new provider / resource with Terry!
 
 # Adding a Container
 
-Adding a container that can be deployed through Terry is made to be easy. The [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings.yml) is a custom Docker Compose file that will be deployed by Terry at runtime. The customizations to the Docker compose are defined and explained below.
+Adding a container that can be deployed through Terry is made to be easy. The [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings_example.yml) is a custom Docker Compose file that will be deployed by Terry at runtime. The customizations to the Docker compose are defined and explained below.
 
 ## Deploying Containers
 
-Each server deployed has the option to deploy an arbitrary number of containers to it. The containers that are available to be deployed are defined in the [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings.yml). This file is a valid `docker-compose.yml` file with a few exceptions:
+Each server deployed has the option to deploy an arbitrary number of containers to it. The containers that are available to be deployed are defined in the [container mappings file](https://github.com/ezra-buckingham/terry-the-terraformer/blob/main/configurations/container_mappings_example.yml). This file is a valid `docker-compose.yml` file with a few exceptions:
 
 * The presence of with the following properties: `required_args`, `pre_run_commands`, and `post_run_commands`
 * The use of "[[ <name> ]]" inside of the file
