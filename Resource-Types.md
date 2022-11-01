@@ -27,7 +27,7 @@ systemctl restart dns-redirector.service
 
 # Lighthouse
 
-Used to allow the Nebula subnet to communicate, even when servers sit behind NAT's and firewalls. This server will also send all logs from Filebeats to Elastic via Logstash (see the [Logging Configuration](./Logging-Configuration.md) to learn more).
+Used to allow the Nebula subnet to communicate, even when servers sit behind NAT's and firewalls. This server will also send all logs from Filebeats to Elastic via Logstash (see the [Logging Configuration](./Logging-Configuration) to learn more).
 
 # Mailserver
 
