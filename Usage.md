@@ -163,6 +163,8 @@ Options:
 
 The subcommands are all the deployable resources.
 
+**NOTE:** It is not very intuitive getting to the help menu for these objects, but it is still possible. In order to show all options available for the resource commands, run `./terry.py -o <arbitrary-name> create server -h` where `<arbitrary-name>` can truly be anything (as long as there is not already an operation with that name)
+
 ## Server - `server`
 
 Used to build a server resource. It can be used when the `create` or `add` command is run.
