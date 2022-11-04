@@ -82,3 +82,11 @@ Traceback (most recent call last):
     if self.check_token(KeyToken):
 ```
 
+## I am seeing errors when logging into my container registry, what should I do?
+
+**Answer:** 
+As a general rule of thumb, always try running commands manually before automating them. In Terry's case, things can break, but first isolate your issue. On your local system, make sure you can run `docker login -u <username> -p <password> https://path/to/registry`
+
+
+
+
