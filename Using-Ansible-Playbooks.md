@@ -38,7 +38,7 @@ Now in your Terry configuration file, you can add the following to `ansible_conf
 
 ```yaml
 create:
-  - path: /tmp/set-hostname.yml
+  - path: set-hostname.yml
     extra_vars:
       new_hostname: "teamserver"
 ```
