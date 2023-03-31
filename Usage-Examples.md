@@ -15,13 +15,13 @@ Below are some examples of using the `create` command.
 Short-hand Command:
 
 ```bash
-./terry.py -o test1 -N -Ne -v server -p aws -t categorize -dI techelevator.com -d focusfireandsecuity.net:aws
+./terry.py -o test1 -N -Ne -v create server -p aws -t categorize -dI techelevator.com -d focusfireandsecuity.net:aws
 ```
 
 Fully Qualified Command:
 
 ```bash
-./terry.py --config config.yml --operation test1 --no_nebula --no_elastic --verbose server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
+./terry.py --config config.yml --operation test1 --no_nebula --no_elastic --verbose create server --provider aws --type categorize --domain_to_impersonate techelevator.com --fqdn focusfireandsecuity.net:aws
 ```
 
 Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry to not to deploy Nebula and to not configure Elastic logging. This is not needed since there is only one server in this deployment.
