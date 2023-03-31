@@ -57,16 +57,16 @@ Once all of this is complete, you are ready to get started. Check out the [Usage
 
 # Remote Configurations
 
-Should you want to programmatically ingest configuration files in from a Git repository (should work with GitHub, GitLab, and other big Git-based VCS), you can add to the configuration by adding a list to `ansible_configuration.remote`. 
+Should you want to programmatically ingest configuration files in from a Git repository (should work with GitHub, GitLab, and other big Git-based VCS), you can add to the configuration by adding a list to `ansible_configuration.remote` in your Terry config file. 
 
 ```yaml
 - name: team
-  repo_url: github.com/<GH-ORG>/<GH-REPO>.git
-  username: terry
-  personal_access_token: ghp_<REDACTED>
+  repo_url: github.com/<YOUR_GH_ORG>/<YOUR_GH_REPO>.git
+  username: <YOUR_USERNAME>
+  personal_access_token: <YOUR_PERSONAL_ACCESS_TOKEN>
 ```
 
-In the case above, the contents of that repository will be ingested by Terry, parsed, and then added to the Ansible inventory file. Allow me to give you the example we use: Let's say we want to dynamically ingest all of the "team" SSH keys, Public IP addresses, usernames, etc from a GitHub repository so that all members on my team can access and edit their configuration should they cycle their SSH key or their ISP change their IP address. 
+In the case above, the contents of that repository will be ingested by Terry, parsed, and then added to the Ansible inventory file under the `team` key. Allow me to give you the example we use: Let's say we want to dynamically ingest all of the "team" SSH keys, Public IP addresses, usernames, etc from a GitHub repository so that all members on my team can access and edit their configuration should they cycle their SSH key or their ISP change their IP address. 
 
 In this use case, we created a private GitHub repository that contains JSON files in the root of the repository with each user's configuration.
 
@@ -78,7 +78,7 @@ https://github.com/ExampleOrg/ExampleRepo.git
   |--- ...
 ```
 
-Terry will clone this repository to the system he is running on to the `/tmp` directory, loop over the files in the root of the repository, and ingest all `json` OR `yaml` files (the choice is up to you, either will work). Each `json` or `yaml` file will be ingested as a dictionary where each key is the root name of the file in the repo. So if you had the structure above and wanted to dynamically ingest user configurations, your `json` format should look like the following:
+If you have a remote configuration listed in your Terry config, Terry will clone this repository to the system he is running on to the `/tmp/<RANDOM_GUID>` directory, loop over the files in the root of the repository, and ingest all `json` OR `yaml` files (the choice is up to you, either will work). Then, each `json` or `yaml` file will be ingested as a dictionary where each key is the root name of the file in the repo. So if you had the structure above and wanted to dynamically ingest user configurations, your `json` format should look like the following:
 
 ```json
 {
@@ -88,5 +88,24 @@ Terry will clone this repository to the system he is running on to the `/tmp` di
 }
 ```
 
+Assuming you had that `json` structure and the file / folder structure of the repo above, when Terry ingests the configuration, the `team` dictionary should contain the following:
+
+```yaml
+team-member1:
+  public_ip: 1.1.1.1
+  public_key: ''
+  user: team-member1
+team-member2:
+  public_ip: 2.2.2.2
+  public_key: ''
+  user: team-member2
+team-member3:
+  public_ip: 3.3.3.3
+  public_key: ''
+  user: team-member3
+<...CONTINUED...>
+```
+
+If you notice, that is the same format as the `ansible_configuration.default_users` inside of the Terry config file. This is intentional as nw that `default_users` dictionary will be **overwritten** by the new dictionary above. Should you have any questions on this, please open an issue.
 
 
