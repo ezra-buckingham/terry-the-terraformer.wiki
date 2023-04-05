@@ -69,6 +69,7 @@ Commands:
   destroy      Destroy the deployment
   reconfigure  Reconfigure a deployment by refreshing deployment state,...
   refresh      Refresh the deployment state and map results back to an...
+  show         Show all resources in a given deployment
 ```
 
 # Base Commands (action commands)
@@ -156,6 +157,20 @@ Usage: terry.py refresh [OPTIONS]
 
 Options:
   -h, --help, --freaking-help-plz, --stupid-terry, --how-use
+                                  Show this message and exit.
+```
+
+## Show
+
+Show the resources in a given `<operation_name>`. What you see is what you get! It will also notify the webhook if not using `-q / --quiet`.
+
+```
+Usage: terry.py show [OPTIONS]
+
+  Show all resources in a given deployment
+
+Options:
+  -h, --how-use, --freaking-help-plz, --stupid-terry, --help
                                   Show this message and exit.
 ```
 
