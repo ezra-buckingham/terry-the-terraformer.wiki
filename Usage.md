@@ -143,7 +143,7 @@ Options:
                                   Show this message and exit.
 ```
 
-The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each user's desired username, public IP address/CIDR, and public ssh key), Terry will reload those values, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for all servers. I realize this is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the SSH key manually and run all playbooks manually.
+The reason this command exists is so that if you have remote configurations (which in our use case, we have a private git repository with JSON files for each user that contains each operator's username, public IP address/CIDR, and public SSH key), Terry will reload those values, reset all firewall rules, remove any users that were removed from the `remote_configuration`, and reconfigure the users and firewall rules for all servers. I realize this is a specific use case, but you may also want to run this if you change some of the Ansible `<operation_name>/ansible/inventory/hosts` file manually and want to re-run all the playbooks without having to import the SSH key manually and run all playbooks manually.
 
 ## Refresh
 
@@ -162,7 +162,7 @@ Options:
 
 ## Show
 
-Show the resources in a given `<operation_name>`. What you see is what you get! It will also notify the webhook if not using `-q / --quiet`.
+Show the resources in a given `<operation_name>`. What you see is what you get! It will also notify the webhook if you are not using `-q / --quiet`.
 
 ```
 Usage: terry.py show [OPTIONS]
