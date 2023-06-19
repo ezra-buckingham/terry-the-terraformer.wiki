@@ -18,7 +18,7 @@ Since the needs of each red team are different, your team may need to expand the
 
 Let us say you want to set the hostnames of all `teamserver`s to "teamserver" whenever you run the `create` command. Let us also assume you do not want to hardcode the new hostname into a playbook, but rather pass it in dynamically. You can easily do this by adding a custom playbook. 
 
-In this example, your playbook lives at `./playbooks/custom/set-hostname.yml` and looks like the following:
+In this example, your playbook will live at `./playbooks/custom/set-hostname.yml` and looks like the following:
 
 ```yaml
 ---
@@ -43,7 +43,6 @@ create:
       new_hostname: "teamserver"
 ```
 
-
 # Running a Playbook
 
 It is possible that you may want to re-run only one playbook against some servers (or even against servers deployed by Terry). This is **not recommended**, but I assume you are an adult who makes their own decisions. Here are the helpful hints.
@@ -55,5 +54,3 @@ ansible-playbook ./playbooks/prep-all-systems.yml -i ./<deployments-dir>/<operat
 ```
 
 Additional configuration is made to each of the specific types of servers.
-
-
