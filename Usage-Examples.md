@@ -9,7 +9,7 @@ Below are some examples of using the `create` command.
 
 * Skip setting up Nebula
 * Skip setting up Logstash / Filebeats
-* Use verbose output to show all the things Terry is doing in the background.
+* Use verbose output to show all the things Terry is doing in the background
 * Build a categorization server hosted on AWS with a domain registrar of AWS
 
 Short-hand Command:
@@ -30,7 +30,7 @@ Note the `-N` / `--no_nebula` and `-Ne` / `--no_elastic` flags instructing Terry
 
 * Skip setting up Nebula
 * Use verbose output
-* Send logs to an Elastic server at `elastic.example.com`.
+* Send logs to an Elastic server at `elastic.example.com`
 * Build a teamserver hosted on DigitalOcean with a Cobalt Strike container
 
 ```bash
