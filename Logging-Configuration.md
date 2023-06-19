@@ -1,6 +1,6 @@
 # Why use the ELK Stack for Red Team Infrastructure?
 
-As a Red Team operator, my priorities are to hit all my objectives **and** have accurate and complete documentation and screenshots as to _how_ and _when_ I accomplished those objectives. However, when you are working with a team, you never know what may happen to your infrastructure. If you are running containers and those containers get killed, all your logs are immediately lost. Implementing ELK allows us to address my two main concerns and account for anything that can go wrong, including accidentally killing a container with important logs on it.
+As a red team operator, my priorities are to hit all my objectives **and** have accurate and complete documentation and screenshots as to _how_ and _when_ I accomplished those objectives. However, when you are working with a team, you never know what may happen to your infrastructure. If you are running containers and those containers get killed, all your logs are immediately lost. Implementing ELK allows us to address my two main concerns and account for anything that could go wrong, including accidentally killing a container with important logs on it.
 
 # Opting out of ELK Logging
 
@@ -10,7 +10,7 @@ By default, Terry will deploy `filebeat` to all nodes in a deployment and `logst
 
 All the deployed servers come preinstalled with `filebeat`. If a deployment contains a Lighthouse, the Lighthouse node will come installed with `logstash`.
 
-Each of those beats will send their logs to the Lighthouse's `logstash` instance, which is the deployment's "micro-service" for shipping all logs in the deployment to the Elasticsearch instance specified in the CLI or configuration file.
+Each of those beats will send their logs to the Lighthouse's `logstash` instance, which is the deployment's micro-service for shipping all logs in the deployment to the Elasticsearch instance specified in the CLI or configuration file.
 
 ## Logstash Configuration
 
