@@ -11,7 +11,7 @@ Generally used for deploying C2. Inside the Terraform mappings file, the server 
 
 # Redirector
 
-Reverse proxies that sit in front of your teamserver to protect and mask it from the internet. Since Nebula exists by default, if you deploy a redirector, make sure you are proxying your traffic **through the Nebula Network** and not directly over the internet. Since redirectors are commonly used tools that have been adapted to fit our needs, there is additional information that is needed when configuring and setting up a DNS redirector.
+A reverse proxy that sits in front of a teamserver to protect and mask it from the internet. Since Nebula exists by default, if you deploy a redirector, make sure you are proxying your traffic **through the Nebula Network** and not directly over the internet. Since redirectors are commonly used tools that have been adapted to fit our needs, there is additional information that is needed when configuring and setting up a DNS redirector.
 
 ## HTTPS Redirector
 
@@ -27,9 +27,8 @@ systemctl restart dns-redirector.service
 
 # Lighthouse
 
-Used to allow the Nebula subnet to communicate, even when servers sit behind NAT's and firewalls. This server will also send all logs from Filebeats to Elastic via Logstash (see the [Logging Configuration](./Logging-Configuration) to learn more).
+Used to allow the Nebula subnet to communicate, even when servers sit behind NATs and firewalls. This server will also send all logs from Filebeats to Elastic via Logstash (see the [Logging Configuration](./Logging-Configuration) to learn more).
 
 # Mailserver
 
 Coming soon!
-
