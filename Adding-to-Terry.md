@@ -38,7 +38,7 @@ Some providers can deploy servers and those servers are different for each provi
   is_registrar: true|false
   server: # This block is ONLY NEEDED IF THE PROVIDER CAN DEPLOY SERVERS
     resource_name: <resource_name_as_defined_in_terraform_docs> # REQUIRED! Name of the resource right after the word "resource" in the Terraform docs for a server
-    remote_user: <ssh_user_of_provider> # REQUIRED! User that can SSH AFTER server is build 
+    remote_user: <ssh_user_of_provider> # REQUIRED! User that can SSH in after the server is provisioned
     ip_reference: <property_mapping_to_public_ip> # REQUIRED! IP reference property exported by the Terraform resource
     terry_defaults:
       server_size:
