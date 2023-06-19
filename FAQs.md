@@ -1,9 +1,9 @@
-Some of the most commonly asked questions about Terry!
+Commonly asked questions about Terry!
 
 ## Can I add multiple users and IP addresses to my builds?
 
 **Answer:** 
-Yes! Under the `ansible_configuration.default_users` you can create as many users as you would like, each with a unique IP address or CIDR and SSH key.
+Yes! Under the `ansible_configuration.default_users` you can create as many users as you like, each with a unique IP address or CIDR and SSH key.
 
 ```yml
   default_users:
@@ -20,7 +20,7 @@ Yes! Under the `ansible_configuration.default_users` you can create as many user
 ## I want to add to my current deployment, but I do not know the server names or GUIDs to reference. Where can I find those?
 
 **Answer:** 
-The server names, if not assigned using the command line are randomly generated (as are the GUIDs). In order to look those up, you can look in `<operation-name>/ansible/inventory/hosts` or `<operation-name>/.terry/build_manifest.yml`.
+The server names, if not assigned using the command line are randomly generated (as are the GUIDs). To look those up, you can look in `<operation-name>/ansible/inventory/hosts` or `<operation-name>/.terry/build_manifest.yml`.
 
 ## Why are GUIDs assigned as names for resources?
 
@@ -86,7 +86,3 @@ Traceback (most recent call last):
 
 **Answer:** 
 As a general rule of thumb, always try running commands manually before automating them. In Terry's case, things can break, but first isolate your issue. On your local system, make sure you can run `docker login -u <username> -p <password> https://path/to/registry`
-
-
-
-
