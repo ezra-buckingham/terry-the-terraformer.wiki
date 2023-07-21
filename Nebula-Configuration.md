@@ -14,11 +14,11 @@ If you plan on using Nebula, it must be installed on your host.
 
 `sudo apt install nebula`
 
-Find the location of the binary.
+Locate the executable binary.
 
-`locate nebula`
+`which nebula`
 
-Add that location to config.yml
+Add that location to your config.yml
 
 ```
 global:
