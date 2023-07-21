@@ -24,7 +24,7 @@ Add that location to your config.yml
 global:
   project_directory: ./deployments
   terraform_path:
-  ansible_path: <ENTER PATH TO NEBULA>
+  ansible_path: <PATH TO NEBULA>
   nebula_path: 
   nebula_subnet: 10.36.36.0/24
 ```
