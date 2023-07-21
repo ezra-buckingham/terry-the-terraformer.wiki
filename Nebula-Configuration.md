@@ -10,6 +10,10 @@ By default, Terry will deploy Nebula to all nodes in a deployment. Nebula can be
 
 # Configuration
 
+If you plan on using Nebula, it must be installed on your host.
+
+`sudo apt install nebula`
+
 If Nebula is defined for the build, Terry will validate that *one* Lighthouse node exists in the build. If no Lighthouse is defined, Terry will prompt you to confirm you want to build one.
 
 If you confirm, Terry will create the root certificate and host certificates inside the `<project_folder>/nebula/` folder on the server where Terry is running. Terry will first generate the root certificate and then the host certificates.
